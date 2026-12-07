@@ -7,6 +7,7 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var planetsRouter = require('./routes/planets');
 var quizRouter = require('./routes/quiz');
 var keysRouter = require('./routes/keys');
 
@@ -20,6 +21,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/planets', planetsRouter);
 app.use('/quiz', quizRouter);
 app.use('/keys', keysRouter);
 
