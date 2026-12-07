@@ -19,4 +19,11 @@ router.get('/results/:userID', function(req, res, next) {
   res.send('respond with a resource');
 });
 
+/* GET constellations. */
+router.get('/constellations', function(req, res, next) {
+  
+
+  res.send('respond with a resource');
+});
+
 module.exports = router;
