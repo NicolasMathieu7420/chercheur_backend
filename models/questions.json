@@ -1,0 +1,20 @@
+[
+  {
+    "category": "planets",
+    "subject": "Jupiter",
+    "intitulate": "Combien y a-t-il de satellites autour de Jupiter ?",
+    "result": { "$oid": "6b16b0330bcaf682aba851fe" }
+  },
+  {
+    "category": "planets",
+    "subject": "Saturn",
+    "intitulate": "Combien y a-t-il de satellites autour de Saturne ?",
+    "result": { "$oid": "6b16b0330bcaf682aba851fe" }
+  },
+  {
+    "category": "planets",
+    "subject": "Earth",
+    "intitulate": "Combien y a-t-il de satellites autour de la Terre ?",
+    "result": { "$oid": "6b16b0330bcaf682aba851fe" }
+  }
+]
