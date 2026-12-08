@@ -15,8 +15,7 @@ const makeEmail = () =>
   `${TEST_EMAIL_PREFIX}${Date.now()}.${Math.floor(Math.random() * 1e6)}@test.com`;
 
 const validUser = () => ({
-  firstname: 'John',
-  lastname: 'Doe',
+  nickname: 'John',
   email: makeEmail(),
   password: 'azerty123',
 });
@@ -57,8 +56,7 @@ describe('POST /users/signup', () => {
       const saved = await User.findOne({ email: body.email });
 
       expect(saved).not.toBeNull();
-      expect(saved.firstname).toBe(body.firstname);
-      expect(saved.lastname).toBe(body.lastname);
+      expect(saved.nickname).toBe(body.nickname);
       expect(saved.email).toBe(body.email);
       expect(saved.token).toBe(res.body.token);
       expect(saved.googleID).toBeUndefined();
@@ -165,7 +163,7 @@ describe('POST /users/signup', () => {
 
       const second = await request(app)
         .post('/users/signup')
-        .send({ ...body, firstname: 'Jane' });
+        .send({ ...body, nickname: 'Jane' });
 
       expect(second.body.result).toBe(false);
       expect(second.body.error).toBe('User already exists');
