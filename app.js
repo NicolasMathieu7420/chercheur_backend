@@ -9,6 +9,7 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var planetsRouter = require('./routes/planets');
 var quizRouter = require('./routes/quiz');
+var moonRouter = require('./routes/moon');
 
 var app = express();
 
@@ -22,5 +23,6 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/planets', planetsRouter);
 app.use('/quiz', quizRouter);
+app.use('/moon', moonRouter);
 
 module.exports = app;
