@@ -11,9 +11,9 @@ afterAll(async () => {
   await mongoose.connection.close();
 });
 
-describe('GET /keys/APOD', () => {
+describe('GET /keys/nasaAPOD', () => {
   it('returns result: true and a 40-character key string', async () => {
-    const res = await request(app).get('/keys/APOD');
+    const res = await request(app).get('/keys/nasaAPOD');
 
     expect(res.statusCode).toBe(200);
     expect(res.body.result).toBe(true);
