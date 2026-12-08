@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "nom": "Mercure",
+    "name": "Mercure",
     "nasaId": "mercury",
     "type": "rocheuse",
     "satelliteNumber": 0,
@@ -13,7 +13,7 @@
   },
   {
     "id": 2,
-    "nom": "Vénus",
+    "name": "Vénus",
     "nasaId": "venus",
     "type": "rocheuse",
     "satelliteNumber": 0,
@@ -25,7 +25,7 @@
   },
   {
     "id": 3,
-    "nom": "Terre",
+    "name": "Terre",
     "nasaId": "earth",
     "type": "rocheuse",
     "satelliteNumber": 1,
@@ -37,7 +37,7 @@
   },
   {
     "id": 4,
-    "nom": "Mars",
+   "name": "Mars",
     "nasaId": "mars",
     "type": "rocheuse",
     "satelliteNumber": 2,
@@ -49,7 +49,7 @@
   },
   {
     "id": 5,
-    "nom": "Jupiter",
+    "name": "Jupiter",
     "nasaId": "jupiter",
     "type": "gazeuse",
     "satelliteNumber": 97,
@@ -61,7 +61,7 @@
   },
   {
     "id": 6,
-    "nom": "Saturne",
+    "name": "Saturne",
     "nasaId": "saturn",
     "type": "gazeuse",
     "satelliteNumber": 274,
@@ -73,7 +73,7 @@
   },
   {
     "id": 7,
-    "nom": "Uranus",
+    "name": "Uranus",
     "nasaId": "uranus",
     "type": "glace",
     "satelliteNumber": 29,
@@ -85,7 +85,7 @@
   },
   {
     "id": 8,
-    "nom": "Neptune",
+    "name": "Neptune",
     "nasaId": "neptune",
     "type": "glace",
     "satelliteNumber": 16,
