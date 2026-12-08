@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Mercure",
+    "nasaId": "mercury",
+    "type": "rocheuse",
+    "satelliteNumber": 0,
+    "ring": 0,
+    "atmosphere": "presque aucune",
+    "distanceSun": "58 millions de km",
+    "title": "La plus petite et la plus rapide autour du Soleil.",
+    "description": "La plus petite planète et la plus proche du Soleil. Elle en fait le tour en seulement 88 jours ! Sans atmosphère pour la protéger, il y fait 430 °C le jour et -180 °C la nuit. Sa surface grise est couverte de cratères, comme notre Lune."
+  },
+  {
+    "id": 2,
+    "name": "Vénus",
+    "nasaId": "venus",
+    "type": "rocheuse",
+    "satelliteNumber": 0,
+    "ring": 0,
+    "atmosphere": "très épaisse, CO₂",
+    "distanceSun": "108 millions de km",
+    "title": "La plus chaude, cachée sous ses nuages brûlants.",
+    "description": "Presque de la même taille que la Terre, mais un vrai enfer : 465 °C sous d'épais nuages toxiques. C'est la planète la plus chaude. On la voit briller le soir ou le matin, on l'appelle « l'étoile du berger »."
+  },
+  {
+    "id": 3,
+    "name": "Terre",
+    "nasaId": "earth",
+    "type": "rocheuse",
+    "satelliteNumber": 1,
+    "ring": 0,
+    "atmosphere": "azote et oxygène",
+    "distanceSun": "150 millions de km",
+    "title": "Notre maison, la seule planète connue où la vie existe.",
+    "description": "Notre planète, la seule connue où la vie existe. Son eau liquide, son air respirable et sa distance idéale au Soleil la rendent unique. Elle tourne sur elle-même en 24 heures et autour du Soleil en 365 jours."
+  },
+  {
+    "id": 4,
+   "name": "Mars",
+    "nasaId": "mars",
+    "type": "rocheuse",
+    "satelliteNumber": 2,
+    "ring": 0,
+    "atmosphere": "très fine, CO₂",
+    "distanceSun": "228 millions de km",
+    "title": "La planète rouge, prochaine destination des explorateurs.",
+    "description": "La planète rouge doit sa couleur à la rouille de son sol. Elle abrite le plus grand volcan du Système solaire, l'Olympus Mons. Des robots l'explorent déjà, et les humains rêvent d'y marcher un jour."
+  },
+  {
+    "id": 5,
+    "name": "Jupiter",
+    "nasaId": "jupiter",
+    "type": "gazeuse",
+    "satelliteNumber": 97,
+    "ring": 4,
+    "atmosphere": "hydrogène et hélium",
+    "distanceSun": "778 millions de km",
+    "title": "La géante du Système solaire et sa tempête éternelle.",
+    "description": "La plus grande planète : plus de 1 300 Terre pourraient y tenir ! C'est une boule de gaz sans sol. Sa Grande Tache rouge est une tempête plus large que la Terre, qui souffle depuis des siècles."
+  },
+  {
+    "id": 6,
+    "name": "Saturne",
+    "nasaId": "saturn",
+    "type": "gazeuse",
+    "satelliteNumber": 274,
+    "ring": 7,
+    "atmosphere": "hydrogène et hélium",
+    "distanceSun": "1,4 milliard de km",
+    "title": "La reine des anneaux, joyau du ciel.",
+    "description": "Célèbre pour ses magnifiques anneaux, faits de glace et de roches. C'est une géante de gaz si légère qu'elle flotterait dans une immense baignoire. Elle possède plus de 270 lunes !"
+  },
+  {
+    "id": 7,
+    "name": "Uranus",
+    "nasaId": "uranus",
+    "type": "glace",
+    "satelliteNumber": 29,
+    "ring": 13,
+    "atmosphere": "hydrogène, hélium, méthane",
+    "distanceSun": "2,9 milliards de km",
+    "title": "La géante de glace qui roule sur le côté.",
+    "description": "Une géante de glace bleu-vert, couleur due au méthane. Particularité unique : elle tourne couchée sur le côté, sans doute après un choc géant. Il lui faut 84 ans pour faire le tour du Soleil."
+  },
+  {
+    "id": 8,
+    "name": "Neptune",
+    "nasaId": "neptune",
+    "type": "glace",
+    "satelliteNumber": 16,
+    "ring": 5,
+    "atmosphere": "hydrogène, hélium, méthane",
+    "distanceSun": "4,5 milliards de km",
+    "title": "La plus lointaine, balayée par des vents furieux.",
+    "description": "La planète la plus lointaine, d'un bleu profond. Il y souffle les vents les plus rapides du Système solaire, plus de 2 000 km/h ! Une année y dure 165 années terrestres."
+  }
+]
