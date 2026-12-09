@@ -1,29 +1,33 @@
-var express = require('express');
+var express = require("express");
 var router = express.Router();
-const mongoose = require('mongoose');
-const Results = require('../models/results');
-const Questions = require('../models/questions');
-const Proposals = require('../models/proposals');
+const mongoose = require("mongoose");
+const Results = require("../models/results");
+const Questions = require("../models/questions");
+const Proposals = require("../models/proposals");
 
-const constellations = require('../data/Constellations.json');
+const constellations = require("../data/Constellations.json");
 
+<<<<<<< HEAD
 const { randomIndexes, shuffle, planetsQuestionsGenerator } = require('../modules/quizGenerator');
+=======
+const { randomIndexes, shuffle } = require("../modules/quizGenerator");
+>>>>>>> origin/ludmilla
 
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
-const QUESTION_INTITULATE = 'Quelle est cette constellation ?';
+const QUESTION_INTITULATE = "Quelle est cette constellation ?";
 
 /* GET results. */
-router.get('/results/:userID', async function (req, res) {
+router.get("/results/:userID", async function (req, res) {
   const { userID } = req.params;
   if (!mongoose.isValidObjectId(userID)) {
-    res.json({ result: false, error: 'Missing or invalid userID' });
+    res.json({ result: false, error: "Missing or invalid userID" });
     return;
   }
   try {
     const data = await Results.findOne({ user: userID });
     if (data === null) {
-      res.json({ result: false, message: 'Utilisateur inconnu' });
+      res.json({ result: false, message: "Utilisateur inconnu" });
     } else {
       res.json({ result: true, data });
     }
@@ -32,11 +36,16 @@ router.get('/results/:userID', async function (req, res) {
   }
 });
 
+<<<<<<< HEAD
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
 router.get('/constellations/:userID', async function (req, res) {
+=======
+/* GET constellations : génère un quiz de 5 questions */
+router.get("/constellations/:userID", async function (req, res) {
+>>>>>>> origin/ludmilla
   const { userID } = req.params;
   if (!mongoose.isValidObjectId(userID)) {
-    res.json({ result: false, error: 'Missing or invalid userID' });
+    res.json({ result: false, error: "Missing or invalid userID" });
     return;
   }
 
@@ -60,15 +69,18 @@ router.get('/constellations/:userID', async function (req, res) {
 
       // Question enregistrée en base, rattachée au résultat
       const savedQuestion = await new Questions({
-        category: 'Constellation',
+        category: "Constellation",
         subject: goodName,
         intitulate: QUESTION_INTITULATE,
         result: savedResult._id,
       }).save();
 
       // 1 bonne réponse + 3 mauvaises (différentes, jamais égales à la bonne), mélangées
-      const wrongNames = randomIndexes(NB_WRONG_ANSWERS, constellations.length, [questionIndexes[i]])
-        .map((wrongIndex) => constellations[wrongIndex].frenchName);
+      const wrongNames = randomIndexes(
+        NB_WRONG_ANSWERS,
+        constellations.length,
+        [questionIndexes[i]],
+      ).map((wrongIndex) => constellations[wrongIndex].frenchName);
       const answers = shuffle([
         { label: goodName, isGoodAnswer: true },
         ...wrongNames.map((label) => ({ label, isGoodAnswer: false })),
