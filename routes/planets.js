@@ -13,7 +13,7 @@ router.get('/', function(req, res, next) {
 router.get('/:name', (req, res) => {
   // On cherche la planète dont le nom correspond, sans tenir compte des majuscules
   const planete = Planets.find(
-    (p) => p.nom.toLowerCase() === req.params.name.toLowerCase()
+    (p) => p.name.toLowerCase() === req.params.name.toLowerCase()
   );
 
   if (!planete) {
