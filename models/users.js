@@ -5,7 +5,6 @@ const userSchema = mongoose.Schema({
   email: String,
   password: String,
   token: String,
-  googleID: String,
 });
 
 const Users = mongoose.model("Users", userSchema);

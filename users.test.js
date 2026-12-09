@@ -63,7 +63,6 @@ describe("POST /users/signup", () => {
       expect(saved.username).toBe(body.username);
       expect(saved.email).toBe(body.email);
       expect(saved.token).toBe(res.body.token);
-      expect(saved.googleID).toBeUndefined();
     });
 
     it("does not store the password in plain text", async () => {
@@ -83,16 +82,6 @@ describe("POST /users/signup", () => {
 
       expect(JSON.stringify(res.body)).not.toContain(body.password);
       expect(res.body.password).toBeUndefined();
-    });
-
-    it("does not store googleID during email signup", async () => {
-      const body = { ...validUser(), googleID: "google-123456" };
-
-      const res = await request(app).post("/users/signup").send(body);
-      const saved = await User.findOne({ email: body.email });
-
-      expect(res.body.result).toBe(true);
-      expect(saved.googleID).toBeUndefined();
     });
   });
 
