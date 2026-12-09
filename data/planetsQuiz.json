@@ -38,7 +38,7 @@
   {
     "id": 7,
     "answer": "rocheuse",
-    "question": "Quel est le type de la planète Vénus : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Vénus ?",
     "category": "type"
   },
   {
@@ -74,7 +74,7 @@
   {
     "id": 13,
     "answer": "rocheuse",
-    "question": "Quel est le type de la planète Terre : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Terre ?",
     "category": "type"
   },
   {
@@ -110,7 +110,7 @@
   {
     "id": 19,
     "answer": "rocheuse",
-    "question": "Quel est le type de la planète Mars : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Mars ?",
     "category": "type"
   },
   {
@@ -146,7 +146,7 @@
   {
     "id": 25,
     "answer": "gazeuse",
-    "question": "Quel est le type de la planète Jupiter : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Jupiter ?",
     "category": "type"
   },
   {
@@ -182,7 +182,7 @@
   {
     "id": 31,
     "answer": "gazeuse",
-    "question": "Quel est le type de la planète Saturne : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Saturne ?",
     "category": "type"
   },
   {
@@ -218,7 +218,7 @@
   {
     "id": 37,
     "answer": "de glace",
-    "question": "Quel est le type de la planète Uranus : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Uranus ?",
     "category": "type"
   },
   {
@@ -254,7 +254,7 @@
   {
     "id": 43,
     "answer": "de glace",
-    "question": "Quel est le type de la planète Neptune : rocheuse, gazeuse ou de glace ?",
+    "question": "Quel est le type de la planète Neptune ?",
     "category": "type"
   },
   {

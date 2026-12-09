@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-const Phases = require('../models/phases.json');
+const Phases = require('../data/phases.json');
 
 
 // GET toutes les phases
