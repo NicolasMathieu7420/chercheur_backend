@@ -1,5 +1,5 @@
-const planets = require('../data/planetsQuiz.json');
-const typePlanets = ["rocheuse", "gazeuse", "glace", "quantique"]
+const planets = require("../data/planetsQuiz.json");
+const typePlanets = ["rocheuse", "gazeuse", "glace", "quantique"];
 
 // Tire `count` index différents dans [0, max[, en excluant ceux de `exclude`
 function randomIndexes(count, max, exclude = []) {
@@ -23,21 +23,21 @@ function shuffle(array) {
 
 // Generation d'un panel de 5 questions parmis les données
 function planetsQuestionsGenerator() {
-    // 5 planètes différentes pour les 5 questions
-    const questionIndexes = randomIndexes(NB_QUESTIONS, planets.length);
-    const questions = [];
+  // 5 planètes différentes pour les 5 questions
+  const questionIndexes = randomIndexes(NB_QUESTIONS, planets.length);
+  const questions = [];
 
-    for (let i = 0; i < questionIndexes.length; i++) {
-          const planet = planets[questionIndexes[i]];
-          // Les réponses sont différentes selon le type de sujet
-          switch (planet.category) {
-            // Type de planète, il y a seulement trois réponses, on ajoute un réponse 
-            case 'type':
-                const goodType = { label: planet.answer, isGoodAnswer: true }
-                
-            break;
-          }
+  for (let i = 0; i < questionIndexes.length; i++) {
+    const planet = planets[questionIndexes[i]];
+    // Les réponses sont différentes selon le type de sujet
+    switch (planet.category) {
+      // Type de planète, il y a seulement trois réponses, on ajoute un réponse
+      case "type":
+        const goodType = { label: planet.answer, isGoodAnswer: true };
+
+        break;
     }
+  }
 }
 
-export { randomIndexes, shuffle, planetsQuestionsGenerator }
+module.exports = { randomIndexes, shuffle, planetsQuestionsGenerator };
