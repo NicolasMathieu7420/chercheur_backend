@@ -3,6 +3,69 @@ var router = express.Router();
 const User = require("../models/users");
 const bcrypt = require("bcrypt");
 const uid2 = require("uid2");
+const jwt = require("jsonwebtoken");
+const fetch = require("node-fetch");
+const crypto = require("crypto");
+async function getAppleKeys() {
+  const response = await fetch("https://appleid.apple.com/auth/keys", {
+    timeout: 5000,
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to retrieve Apple keys");
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data.keys)) {
+    throw new Error("Invalid Apple keys");
+  }
+
+  return data.keys;
+}
+async function verifyAppleToken(identityToken) {
+  if (!process.env.APPLE_CLIENT_ID) {
+    throw new Error("Missing Apple client ID");
+  }
+
+  const decoded = jwt.decode(identityToken, {
+    complete: true,
+  });
+
+  if (!decoded || !decoded.header.kid || decoded.header.alg !== "RS256") {
+    throw new Error("Invalid Apple token");
+  }
+
+  const keys = await getAppleKeys();
+
+  const appleKey = keys.find((key) => key.kid === decoded.header.kid);
+
+  if (!appleKey) {
+    throw new Error("Apple key not found");
+  }
+
+  const publicKey = crypto.createPublicKey({
+    key: appleKey,
+    format: "jwk",
+  });
+
+  const payload = jwt.verify(identityToken, publicKey, {
+    algorithms: ["RS256"],
+    issuer: "https://appleid.apple.com",
+    audience: process.env.APPLE_CLIENT_ID,
+  });
+
+  if (
+    typeof payload.sub !== "string" ||
+    !payload.sub ||
+    typeof payload.exp !== "number"
+  ) {
+    throw new Error("Invalid Apple identity");
+  }
+
+  return payload;
+}
+
 /* GET users listing. */
 router.get("/", function (req, res, next) {
   res.send("respond with a resource");
@@ -136,6 +199,31 @@ router.post("/signin", async (req, res) => {
     return res.status(500).json({
       result: false,
       error: "Server error",
+    });
+  }
+});
+router.post("/apple", async (req, res) => {
+  const { identityToken } = req.body || {};
+
+  if (typeof identityToken !== "string" || identityToken.trim() === "") {
+    return res.status(400).json({
+      result: false,
+      error: "Missing Apple token",
+    });
+  }
+
+  try {
+    await verifyAppleToken(identityToken);
+
+    return res.json({
+      result: true,
+      message: "Apple token verified",
+    });
+  } catch (error) {
+    console.log("Erreur de vérification Apple :", error.message);
+    return res.status(401).json({
+      result: false,
+      error: "Apple token verification failed",
     });
   }
 });
