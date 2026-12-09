@@ -7,11 +7,7 @@ const Proposals = require("../models/proposals");
 
 const constellations = require("../data/Constellations.json");
 
-<<<<<<< HEAD
 const { randomIndexes, shuffle, planetsQuestionsGenerator } = require('../modules/quizGenerator');
-=======
-const { randomIndexes, shuffle } = require("../modules/quizGenerator");
->>>>>>> origin/ludmilla
 
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
@@ -36,13 +32,8 @@ router.get("/results/:userID", async function (req, res) {
   }
 });
 
-<<<<<<< HEAD
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
 router.get('/constellations/:userID', async function (req, res) {
-=======
-/* GET constellations : génère un quiz de 5 questions */
-router.get("/constellations/:userID", async function (req, res) {
->>>>>>> origin/ludmilla
   const { userID } = req.params;
   if (!mongoose.isValidObjectId(userID)) {
     res.json({ result: false, error: "Missing or invalid userID" });
