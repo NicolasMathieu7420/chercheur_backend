@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "answer": "rocheuse",
+    "question": "Quel est le type de la planète Mercure ?",
+    "category": "type"
+  },
+  {
+    "id": 2,
+    "answer": "0",
+    "question": "Combien de satellites naturels possède la planète Mercure ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 3,
+    "answer": "0",
+    "question": "Combien d'anneaux possède la planète Mercure ?",
+    "category": "ring"
+  },
+  {
+    "id": 4,
+    "answer": "presque aucune",
+    "question": "Comment est l'atmosphère de la planète Mercure ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 5,
+    "answer": "58 millions de km",
+    "question": "À quelle distance du Soleil se trouve la planète Mercure ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 6,
+    "answer": "Mercure",
+    "question": "Quelle planète est décrite ainsi : « La plus petite et la plus rapide autour du Soleil » ?",
+    "category": "title"
+  },
+  {
+    "id": 7,
+    "answer": "rocheuse",
+    "question": "Quel est le type de la planète Vénus : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 8,
+    "answer": "0",
+    "question": "Combien de satellites naturels possède la planète Vénus ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 9,
+    "answer": "0",
+    "question": "Combien d'anneaux possède la planète Vénus ?",
+    "category": "ring"
+  },
+  {
+    "id": 10,
+    "answer": "très épaisse, CO₂",
+    "question": "Comment est l'atmosphère de la planète Vénus ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 11,
+    "answer": "108 millions de km",
+    "question": "À quelle distance du Soleil se trouve la planète Vénus ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 12,
+    "answer": "Vénus",
+    "question": "Quelle planète est décrite ainsi : « La plus chaude, cachée sous ses nuages brûlants » ?",
+    "category": "title"
+  },
+  {
+    "id": 13,
+    "answer": "rocheuse",
+    "question": "Quel est le type de la planète Terre : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 14,
+    "answer": "1",
+    "question": "Combien de satellites naturels possède la planète Terre ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 15,
+    "answer": "0",
+    "question": "Combien d'anneaux possède la planète Terre ?",
+    "category": "ring"
+  },
+  {
+    "id": 16,
+    "answer": "azote et oxygène",
+    "question": "Comment est l'atmosphère de la planète Terre ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 17,
+    "answer": "150 millions de km",
+    "question": "À quelle distance du Soleil se trouve la planète Terre ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 18,
+    "answer": "Terre",
+    "question": "Quelle planète est décrite ainsi : « Notre maison, la seule planète connue où la vie existe » ?",
+    "category": "title"
+  },
+  {
+    "id": 19,
+    "answer": "rocheuse",
+    "question": "Quel est le type de la planète Mars : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 20,
+    "answer": "2",
+    "question": "Combien de satellites naturels possède la planète Mars ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 21,
+    "answer": "0",
+    "question": "Combien d'anneaux possède la planète Mars ?",
+    "category": "ring"
+  },
+  {
+    "id": 22,
+    "answer": "très fine, CO₂",
+    "question": "Comment est l'atmosphère de la planète Mars ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 23,
+    "answer": "228 millions de km",
+    "question": "À quelle distance du Soleil se trouve la planète Mars ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 24,
+    "answer": "Mars",
+    "question": "Quelle planète est décrite ainsi : « La planète rouge, prochaine destination des explorateurs » ?",
+    "category": "title"
+  },
+  {
+    "id": 25,
+    "answer": "gazeuse",
+    "question": "Quel est le type de la planète Jupiter : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 26,
+    "answer": "97",
+    "question": "Combien de satellites naturels possède la planète Jupiter ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 27,
+    "answer": "4",
+    "question": "Combien d'anneaux possède la planète Jupiter ?",
+    "category": "ring"
+  },
+  {
+    "id": 28,
+    "answer": "hydrogène et hélium",
+    "question": "Comment est l'atmosphère de la planète Jupiter ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 29,
+    "answer": "778 millions de km",
+    "question": "À quelle distance du Soleil se trouve la planète Jupiter ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 30,
+    "answer": "Jupiter",
+    "question": "Quelle planète est décrite ainsi : « La géante du Système solaire et sa tempête éternelle » ?",
+    "category": "title"
+  },
+  {
+    "id": 31,
+    "answer": "gazeuse",
+    "question": "Quel est le type de la planète Saturne : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 32,
+    "answer": "274",
+    "question": "Combien de satellites naturels possède la planète Saturne ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 33,
+    "answer": "7",
+    "question": "Combien d'anneaux possède la planète Saturne ?",
+    "category": "ring"
+  },
+  {
+    "id": 34,
+    "answer": "hydrogène et hélium",
+    "question": "Comment est l'atmosphère de la planète Saturne ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 35,
+    "answer": "1,4 milliard de km",
+    "question": "À quelle distance du Soleil se trouve la planète Saturne ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 36,
+    "answer": "Saturne",
+    "question": "Quelle planète est décrite ainsi : « La reine des anneaux, joyau du ciel » ?",
+    "category": "title"
+  },
+  {
+    "id": 37,
+    "answer": "de glace",
+    "question": "Quel est le type de la planète Uranus : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 38,
+    "answer": "29",
+    "question": "Combien de satellites naturels possède la planète Uranus ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 39,
+    "answer": "13",
+    "question": "Combien d'anneaux possède la planète Uranus ?",
+    "category": "ring"
+  },
+  {
+    "id": 40,
+    "answer": "hydrogène, hélium, méthane",
+    "question": "Comment est l'atmosphère de la planète Uranus ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 41,
+    "answer": "2,9 milliards de km",
+    "question": "À quelle distance du Soleil se trouve la planète Uranus ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 42,
+    "answer": "Uranus",
+    "question": "Quelle planète est décrite ainsi : « La géante de glace qui roule sur le côté » ?",
+    "category": "title"
+  },
+  {
+    "id": 43,
+    "answer": "de glace",
+    "question": "Quel est le type de la planète Neptune : rocheuse, gazeuse ou de glace ?",
+    "category": "type"
+  },
+  {
+    "id": 44,
+    "answer": "16",
+    "question": "Combien de satellites naturels possède la planète Neptune ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 45,
+    "answer": "5",
+    "question": "Combien d'anneaux possède la planète Neptune ?",
+    "category": "ring"
+  },
+  {
+    "id": 46,
+    "answer": "hydrogène, hélium, méthane",
+    "question": "Comment est l'atmosphère de la planète Neptune ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 47,
+    "answer": "4,5 milliards de km",
+    "question": "À quelle distance du Soleil se trouve la planète Neptune ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 48,
+    "answer": "Neptune",
+    "question": "Quelle planète est décrite ainsi : « La plus lointaine, balayée par des vents furieux » ?",
+    "category": "title"
+  },
+  {
+    "id": 49,
+    "answer": "Non",
+    "question": "La planète Mercure possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 50,
+    "answer": "Non",
+    "question": "La planète Mercure possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 51,
+    "answer": "Oui",
+    "question": "La planète Mercure est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 52,
+    "answer": "Non",
+    "question": "La planète Vénus possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 53,
+    "answer": "Non",
+    "question": "La planète Vénus possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 54,
+    "answer": "Oui",
+    "question": "La planète Vénus est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 55,
+    "answer": "Non",
+    "question": "La planète Terre possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 56,
+    "answer": "Oui",
+    "question": "La planète Terre possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 57,
+    "answer": "Oui",
+    "question": "La planète Terre est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 58,
+    "answer": "Non",
+    "question": "La planète Mars possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 59,
+    "answer": "Oui",
+    "question": "La planète Mars possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 60,
+    "answer": "Oui",
+    "question": "La planète Mars est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 61,
+    "answer": "Oui",
+    "question": "La planète Jupiter possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 62,
+    "answer": "Oui",
+    "question": "La planète Jupiter possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 63,
+    "answer": "Non",
+    "question": "La planète Jupiter est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 64,
+    "answer": "Oui",
+    "question": "La planète Saturne possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 65,
+    "answer": "Oui",
+    "question": "La planète Saturne possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 66,
+    "answer": "Non",
+    "question": "La planète Saturne est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 67,
+    "answer": "Oui",
+    "question": "La planète Uranus possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 68,
+    "answer": "Oui",
+    "question": "La planète Uranus possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 69,
+    "answer": "Non",
+    "question": "La planète Uranus est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 70,
+    "answer": "Oui",
+    "question": "La planète Neptune possède-t-elle des anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 71,
+    "answer": "Oui",
+    "question": "La planète Neptune possède-t-elle au moins un satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 72,
+    "answer": "Non",
+    "question": "La planète Neptune est-elle une planète rocheuse ?",
+    "category": "type"
+  },
+  {
+    "id": 73,
+    "answer": "Mercure",
+    "question": "Quelle planète se trouve à 58 millions de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 74,
+    "answer": "Vénus",
+    "question": "Quelle planète se trouve à 108 millions de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 75,
+    "answer": "Terre",
+    "question": "Quelle planète se trouve à 150 millions de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 76,
+    "answer": "Mars",
+    "question": "Quelle planète se trouve à 228 millions de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 77,
+    "answer": "Jupiter",
+    "question": "Quelle planète se trouve à 778 millions de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 78,
+    "answer": "Saturne",
+    "question": "Quelle planète se trouve à 1,4 milliard de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 79,
+    "answer": "Uranus",
+    "question": "Quelle planète se trouve à 2,9 milliards de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 80,
+    "answer": "Neptune",
+    "question": "Quelle planète se trouve à 4,5 milliards de km du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 81,
+    "answer": "Terre",
+    "question": "Quelle planète possède exactement 1 satellite naturel ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 82,
+    "answer": "Mars",
+    "question": "Quelle planète possède exactement 2 satellites naturels ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 83,
+    "answer": "Jupiter",
+    "question": "Quelle planète possède exactement 97 satellites naturels ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 84,
+    "answer": "Saturne",
+    "question": "Quelle planète possède exactement 274 satellites naturels ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 85,
+    "answer": "Uranus",
+    "question": "Quelle planète possède exactement 29 satellites naturels ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 86,
+    "answer": "Neptune",
+    "question": "Quelle planète possède exactement 16 satellites naturels ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 87,
+    "answer": "Jupiter",
+    "question": "Quelle planète possède 4 anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 88,
+    "answer": "Saturne",
+    "question": "Quelle planète possède 7 anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 89,
+    "answer": "Uranus",
+    "question": "Quelle planète possède 13 anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 90,
+    "answer": "Neptune",
+    "question": "Quelle planète possède 5 anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 91,
+    "answer": "Mercure",
+    "question": "Quelle planète a une atmosphère décrite comme « presque aucune » ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 92,
+    "answer": "Vénus",
+    "question": "Quelle planète a une atmosphère décrite comme « très épaisse, CO₂ » ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 93,
+    "answer": "Terre",
+    "question": "Quelle planète a une atmosphère décrite comme « azote et oxygène » ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 94,
+    "answer": "Mars",
+    "question": "Quelle planète a une atmosphère décrite comme « très fine, CO₂ » ?",
+    "category": "atmosphere"
+  },
+  {
+    "id": 95,
+    "answer": "Saturne",
+    "question": "Quelle planète possède le plus de satellites naturels ?",
+    "category": "satelliteNumber"
+  },
+  {
+    "id": 96,
+    "answer": "Uranus",
+    "question": "Quelle planète possède le plus d'anneaux ?",
+    "category": "ring"
+  },
+  {
+    "id": 97,
+    "answer": "Mercure",
+    "question": "Quelle est la planète la plus proche du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 98,
+    "answer": "Neptune",
+    "question": "Quelle est la planète la plus éloignée du Soleil ?",
+    "category": "distanceSun"
+  },
+  {
+    "id": 99,
+    "answer": "4",
+    "question": "Combien de planètes rocheuses compte le Système solaire ?",
+    "category": "type"
+  },
+  {
+    "id": 100,
+    "answer": "Jupiter et Saturne",
+    "question": "Quelles sont les deux planètes gazeuses du Système solaire ?",
+    "category": "type"
+  }
+]

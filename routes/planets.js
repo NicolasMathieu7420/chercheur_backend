@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-const Planets = require('../models/planets.json');
+const Planets = require('../data/planets.json');
 
 /* GET palnets listing. */
 router.get('/', function(req, res, next) {

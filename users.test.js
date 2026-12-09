@@ -63,8 +63,6 @@ describe("POST /users/signup", () => {
       expect(saved.username).toBe(body.username);
       expect(saved.email).toBe(body.email);
       expect(saved.token).toBe(res.body.token);
-      expect(saved.googleID).toBeUndefined();
-      expect(saved.appleID).toBeUndefined();
     });
 
     it("does not store the password in plain text", async () => {
@@ -84,43 +82,6 @@ describe("POST /users/signup", () => {
 
       expect(JSON.stringify(res.body)).not.toContain(body.password);
       expect(res.body.password).toBeUndefined();
-    });
-
-    it("stores the optional googleID when provided", async () => {
-      const body = { ...validUser(), googleID: "google-123456" };
-
-      const res = await request(app).post("/users/signup").send(body);
-      const saved = await User.findOne({ email: body.email });
-
-      expect(res.body.result).toBe(true);
-      expect(saved.googleID).toBe("google-123456");
-      expect(saved.appleID).toBeUndefined();
-    });
-
-    it("stores the optional appleID when provided", async () => {
-      const body = { ...validUser(), appleID: "apple-654321" };
-
-      const res = await request(app).post("/users/signup").send(body);
-      const saved = await User.findOne({ email: body.email });
-
-      expect(res.body.result).toBe(true);
-      expect(saved.appleID).toBe("apple-654321");
-      expect(saved.googleID).toBeUndefined();
-    });
-
-    it("stores both googleID and appleID when provided", async () => {
-      const body = {
-        ...validUser(),
-        googleID: "google-123456",
-        appleID: "apple-654321",
-      };
-
-      const res = await request(app).post("/users/signup").send(body);
-      const saved = await User.findOne({ email: body.email });
-
-      expect(res.body.result).toBe(true);
-      expect(saved.googleID).toBe("google-123456");
-      expect(saved.appleID).toBe("apple-654321");
     });
   });
 

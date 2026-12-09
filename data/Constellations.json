@@ -1,0 +1,706 @@
+[
+  {
+    "number": 1,
+    "latinName": "Andromeda",
+    "frenchName": "Andromède",
+    "numberOfStars": 100,
+    "Description": "Abrite la galaxie d'Andromède (M31), à environ 2,5 millions d'années-lumière : l'un des objets les plus lointains visibles à l'œil nu.",
+    "image": "And_Andromede.png"
+  },
+  {
+    "number": 2,
+    "latinName": "Antlia",
+    "frenchName": "Machine pneumatique",
+    "numberOfStars": 42,
+    "Description": "Inventée par Lacaille au XVIIIe siècle en hommage à la pompe à air, une invention scientifique toute récente à l'époque.",
+    "image": "Ant_Machine_pneumatique.png"
+  },
+  {
+    "number": 3,
+    "latinName": "Apus",
+    "frenchName": "Oiseau de paradis",
+    "numberOfStars": 39,
+    "Description": "Son nom vient du grec « apous », « sans pieds » : les Européens croyaient que les oiseaux de paradis n'avaient pas de pattes.",
+    "image": "Aps_Oiseau_de_paradis.png"
+  },
+  {
+    "number": 4,
+    "latinName": "Aquarius",
+    "frenchName": "Verseau",
+    "numberOfStars": 172,
+    "Description": "Abrite la nébuleuse de l'Hélice (NGC 7293), surnommée « l'Œil de Dieu ».",
+    "image": "Aqr_Verseau.png"
+  },
+  {
+    "number": 5,
+    "latinName": "Aquila",
+    "frenchName": "Aigle",
+    "numberOfStars": 124,
+    "Description": "Son étoile Altaïr tourne sur elle-même en environ 9 heures, si vite qu'elle est nettement aplatie aux pôles.",
+    "image": "Aql_Aigle.png"
+  },
+  {
+    "number": 6,
+    "latinName": "Ara",
+    "frenchName": "Autel",
+    "numberOfStars": 71,
+    "Description": "Selon le mythe, c'est l'autel sur lequel les dieux de l'Olympe jurèrent alliance avant de combattre les Titans.",
+    "image": "Ara_Autel.png"
+  },
+  {
+    "number": 7,
+    "latinName": "Aries",
+    "frenchName": "Bélier",
+    "numberOfStars": 86,
+    "Description": "Il y a 2 000 ans, le Soleil s'y trouvait à l'équinoxe de printemps : on parle encore du « premier point du Bélier ».",
+    "image": "Ari_Belier.png"
+  },
+  {
+    "number": 8,
+    "latinName": "Auriga",
+    "frenchName": "Cocher",
+    "numberOfStars": 152,
+    "Description": "Capella, sa plus brillante étoile, est en réalité un système de quatre étoiles.",
+    "image": "Aur_Cocher.png"
+  },
+  {
+    "number": 9,
+    "latinName": "Boötes",
+    "frenchName": "Bouvier",
+    "numberOfStars": 144,
+    "Description": "La lumière d'Arcturus, captée par une cellule photoélectrique, a servi à allumer l'Exposition universelle de Chicago en 1933.",
+    "image": "Boo_Bouvier.png"
+  },
+  {
+    "number": 10,
+    "latinName": "Caelum",
+    "frenchName": "Burin",
+    "numberOfStars": 20,
+    "Description": "L'une des constellations les plus discrètes : sa plus brillante étoile atteint à peine la magnitude 4,4.",
+    "image": "Cae_Burin.png"
+  },
+  {
+    "number": 11,
+    "latinName": "Camelopardalis",
+    "frenchName": "Girafe",
+    "numberOfStars": 158,
+    "Description": "Très grande mais très pâle : aucune de ses étoiles n'est plus brillante que la magnitude 4.",
+    "image": "Cam_Girafe.png"
+  },
+  {
+    "number": 12,
+    "latinName": "Cancer",
+    "frenchName": "Cancer",
+    "numberOfStars": 104,
+    "Description": "Contient l'amas de la Ruche (M44), visible à l'œil nu ; Galilée fut le premier à le résoudre en étoiles.",
+    "image": "Cnc_Cancer.png"
+  },
+  {
+    "number": 13,
+    "latinName": "Canes Venatici",
+    "frenchName": "Chiens de chasse",
+    "numberOfStars": 61,
+    "Description": "Abrite la galaxie du Tourbillon (M51), la première dont on a vu la structure en spirale (Lord Rosse, 1845).",
+    "image": "CVn_Chiens_de_chasse.png"
+  },
+  {
+    "number": 14,
+    "latinName": "Canis Major",
+    "frenchName": "Grand Chien",
+    "numberOfStars": 147,
+    "Description": "Contient Sirius, l'étoile la plus brillante du ciel nocturne.",
+    "image": "CMa_Grand_Chien.png"
+  },
+  {
+    "number": 15,
+    "latinName": "Canis Minor",
+    "frenchName": "Petit Chien",
+    "numberOfStars": 44,
+    "Description": "Sa figure se résume à deux étoiles principales : Procyon et Gomeisa.",
+    "image": "CMi_Petit_Chien.png"
+  },
+  {
+    "number": 16,
+    "latinName": "Capricornus",
+    "frenchName": "Capricorne",
+    "numberOfStars": 81,
+    "Description": "L'une des plus anciennes figures du ciel : les Babyloniens la représentaient déjà comme une chèvre à queue de poisson.",
+    "image": "Cap_Capricorne.png"
+  },
+  {
+    "number": 17,
+    "latinName": "Carina",
+    "frenchName": "Carène",
+    "numberOfStars": 206,
+    "Description": "Abrite Canopus, 2e étoile la plus brillante du ciel, et Eta Carinae, une étoile géante qui pourrait exploser en supernova.",
+    "image": "Car_Carene.png"
+  },
+  {
+    "number": 18,
+    "latinName": "Cassiopeia",
+    "frenchName": "Cassiopée",
+    "numberOfStars": 157,
+    "Description": "Reconnaissable à son « W » ; Tycho Brahe y observa une supernova en 1572.",
+    "image": "Cas_Cassiopee.png"
+  },
+  {
+    "number": 19,
+    "latinName": "Centaurus",
+    "frenchName": "Centaure",
+    "numberOfStars": 281,
+    "Description": "Record du nombre d'étoiles visibles à l'œil nu, et abrite Alpha du Centaure, le système stellaire le plus proche du Soleil (4,3 années-lumière).",
+    "image": "Cen_Centaure.png"
+  },
+  {
+    "number": 20,
+    "latinName": "Cepheus",
+    "frenchName": "Céphée",
+    "numberOfStars": 147,
+    "Description": "Delta Cephei a donné son nom aux céphéides, des étoiles variables qui servent d'« étalons » pour mesurer les distances cosmiques.",
+    "image": "Cep_Cephee.png"
+  },
+  {
+    "number": 21,
+    "latinName": "Cetus",
+    "frenchName": "Baleine",
+    "numberOfStars": 162,
+    "Description": "Mira, « la merveilleuse », fut l'une des premières étoiles variables découvertes : elle disparaît et réapparaît à l'œil nu en environ 11 mois.",
+    "image": "Cet_Baleine.png"
+  },
+  {
+    "number": 22,
+    "latinName": "Chamaeleon",
+    "frenchName": "Caméléon",
+    "numberOfStars": 34,
+    "Description": "Petite constellation près du pôle sud céleste, nommée par les navigateurs néerlandais de la fin du XVIe siècle.",
+    "image": "Cha_Cameleon.png"
+  },
+  {
+    "number": 23,
+    "latinName": "Circinus",
+    "frenchName": "Compas",
+    "numberOfStars": 37,
+    "Description": "Cache la galaxie du Compas, l'une des galaxies actives les plus proches, longtemps masquée par la Voie lactée.",
+    "image": "Cir_Compas.png"
+  },
+  {
+    "number": 24,
+    "latinName": "Columba",
+    "frenchName": "Colombe",
+    "numberOfStars": 78,
+    "Description": "Représente la colombe de Noé ; introduite par Petrus Plancius en 1592.",
+    "image": "Col_Colombe.png"
+  },
+  {
+    "number": 25,
+    "latinName": "Coma Berenices",
+    "frenchName": "Chevelure de Bérénice",
+    "numberOfStars": 66,
+    "Description": "Seule constellation nommée d'après une personne historique réelle : la reine Bérénice II d'Égypte, qui sacrifia sa chevelure aux dieux.",
+    "image": "Com_Chevelure_de_Berenice.png"
+  },
+  {
+    "number": 26,
+    "latinName": "Corona Australis",
+    "frenchName": "Couronne australe",
+    "numberOfStars": 46,
+    "Description": "Connue depuis l'Antiquité : Ptolémée la listait déjà parmi ses 48 constellations.",
+    "image": "CrA_Couronne_australe.png"
+  },
+  {
+    "number": 27,
+    "latinName": "Corona Borealis",
+    "frenchName": "Couronne boréale",
+    "numberOfStars": 37,
+    "Description": "Abrite T Coronae Borealis, une « nova récurrente » qui s'embrase environ tous les 80 ans.",
+    "image": "CrB_Couronne_boreale.png"
+  },
+  {
+    "number": 28,
+    "latinName": "Corvus",
+    "frenchName": "Corbeau",
+    "numberOfStars": 29,
+    "Description": "Selon le mythe, Apollon y plaça le corbeau en punition de ses mensonges, condamné à ne jamais boire à la Coupe voisine.",
+    "image": "Crv_Corbeau.png"
+  },
+  {
+    "number": 29,
+    "latinName": "Crater",
+    "frenchName": "Coupe",
+    "numberOfStars": 33,
+    "Description": "La coupe d'Apollon, posée sur le dos de l'Hydre à côté du Corbeau.",
+    "image": "Crt_Coupe.png"
+  },
+  {
+    "number": 30,
+    "latinName": "Crux",
+    "frenchName": "Croix du Sud",
+    "numberOfStars": 48,
+    "Description": "La plus petite des 88 constellations, présente sur les drapeaux de l'Australie, de la Nouvelle-Zélande, du Brésil, de Samoa et de Papouasie-Nouvelle-Guinée.",
+    "image": "Cru_Croix_du_Sud.png"
+  },
+  {
+    "number": 31,
+    "latinName": "Cygnus",
+    "frenchName": "Cygne",
+    "numberOfStars": 290,
+    "Description": "Contient Cygnus X-1, le premier objet largement reconnu comme un trou noir.",
+    "image": "Cyg_Cygne.png"
+  },
+  {
+    "number": 32,
+    "latinName": "Delphinus",
+    "frenchName": "Dauphin",
+    "numberOfStars": 44,
+    "Description": "Ses étoiles Sualocin et Rotanev, lues à l'envers, donnent « Nicolaus Venator », l'assistant astronome qui les a baptisées.",
+    "image": "Del_Dauphin.png"
+  },
+  {
+    "number": 33,
+    "latinName": "Dorado",
+    "frenchName": "Dorade",
+    "numberOfStars": 34,
+    "Description": "Abrite la majeure partie du Grand Nuage de Magellan, une galaxie satellite de la Voie lactée.",
+    "image": "Dor_Dorade.png"
+  },
+  {
+    "number": 34,
+    "latinName": "Draco",
+    "frenchName": "Dragon",
+    "numberOfStars": 224,
+    "Description": "Son étoile Thuban était l'étoile polaire il y a environ 4 700 ans, à l'époque des pyramides.",
+    "image": "Dra_Dragon.png"
+  },
+  {
+    "number": 35,
+    "latinName": "Equuleus",
+    "frenchName": "Petit Cheval",
+    "numberOfStars": 10,
+    "Description": "Deuxième plus petite constellation du ciel, après la Croix du Sud.",
+    "image": "Equ_Petit_Cheval.png"
+  },
+  {
+    "number": 36,
+    "latinName": "Eridanus",
+    "frenchName": "Éridan",
+    "numberOfStars": 187,
+    "Description": "Ce long fleuve céleste se termine par Achernar, dont le nom arabe signifie « la fin du fleuve ».",
+    "image": "Eri_Eridan.png"
+  },
+  {
+    "number": 37,
+    "latinName": "Fornax",
+    "frenchName": "Fourneau",
+    "numberOfStars": 35,
+    "Description": "Le célèbre champ ultra-profond de Hubble, rempli de milliers de galaxies, a été photographié dans cette constellation.",
+    "image": "For_Fourneau.png"
+  },
+  {
+    "number": 38,
+    "latinName": "Gemini",
+    "frenchName": "Gémeaux",
+    "numberOfStars": 119,
+    "Description": "Castor, qui semble être une seule étoile, est en réalité un système de six étoiles.",
+    "image": "Gem_Gemeaux.png"
+  },
+  {
+    "number": 39,
+    "latinName": "Grus",
+    "frenchName": "Grue",
+    "numberOfStars": 55,
+    "Description": "Introduite à la fin du XVIe siècle par les navigateurs néerlandais Keyser et de Houtman.",
+    "image": "Gru_Grue.png"
+  },
+  {
+    "number": 40,
+    "latinName": "Hercules",
+    "frenchName": "Hercule",
+    "numberOfStars": 259,
+    "Description": "En 1974, le radiotélescope d'Arecibo a envoyé un message vers son amas globulaire M13.",
+    "image": "Her_Hercule.png"
+  },
+  {
+    "number": 41,
+    "latinName": "Horologium",
+    "frenchName": "Horloge",
+    "numberOfStars": 36,
+    "Description": "Hommage de Lacaille à l'horloge à pendule, outil indispensable aux astronomes de son temps.",
+    "image": "Hor_Horloge.png"
+  },
+  {
+    "number": 42,
+    "latinName": "Hydra",
+    "frenchName": "Hydre",
+    "numberOfStars": 244,
+    "Description": "La plus grande des 88 constellations : elle s'étend sur plus de 100° dans le ciel.",
+    "image": "Hya_Hydre.png"
+  },
+  {
+    "number": 43,
+    "latinName": "Hydrus",
+    "frenchName": "Hydre mâle",
+    "numberOfStars": 33,
+    "Description": "À ne pas confondre avec l'Hydre : c'est le « petit serpent d'eau » du ciel austral, inventé par des navigateurs néerlandais.",
+    "image": "Hyi_Hydre_male.png"
+  },
+  {
+    "number": 44,
+    "latinName": "Indus",
+    "frenchName": "Indien",
+    "numberOfStars": 39,
+    "Description": "Abrite Epsilon Indi, l'une des étoiles les plus proches du Soleil (environ 12 années-lumière).",
+    "image": "Ind_Indien.png"
+  },
+  {
+    "number": 45,
+    "latinName": "Lacerta",
+    "frenchName": "Lézard",
+    "numberOfStars": 66,
+    "Description": "A donné son nom aux « objets BL Lacertae », des noyaux de galaxies extrêmement actifs.",
+    "image": "Lac_Lezard.png"
+  },
+  {
+    "number": 46,
+    "latinName": "Leo",
+    "frenchName": "Lion",
+    "numberOfStars": 123,
+    "Description": "D'elle semblent jaillir chaque novembre les étoiles filantes des Léonides.",
+    "image": "Leo_Lion.png"
+  },
+  {
+    "number": 47,
+    "latinName": "Leo Minor",
+    "frenchName": "Petit Lion",
+    "numberOfStars": 34,
+    "Description": "Curiosité : elle n'a pas d'étoile Alpha, sa plus brillante s'appelle 46 Leonis Minoris.",
+    "image": "LMi_Petit_Lion.png"
+  },
+  {
+    "number": 48,
+    "latinName": "Lepus",
+    "frenchName": "Lièvre",
+    "numberOfStars": 73,
+    "Description": "Le lièvre chassé par Orion, blotti à ses pieds.",
+    "image": "Lep_Lievre.png"
+  },
+  {
+    "number": 49,
+    "latinName": "Libra",
+    "frenchName": "Balance",
+    "numberOfStars": 83,
+    "Description": "Seul signe du zodiaque représentant un objet ; ses étoiles formaient autrefois les pinces du Scorpion (Zubenelgenubi = « pince du sud »).",
+    "image": "Lib_Balance.png"
+  },
+  {
+    "number": 50,
+    "latinName": "Lupus",
+    "frenchName": "Loup",
+    "numberOfStars": 127,
+    "Description": "Lieu de la supernova SN 1006, l'étoile « nouvelle » la plus brillante jamais enregistrée.",
+    "image": "Lup_Loup.png"
+  },
+  {
+    "number": 51,
+    "latinName": "Lynx",
+    "frenchName": "Lynx",
+    "numberOfStars": 92,
+    "Description": "Hévélius disait qu'il fallait des yeux de lynx pour la distinguer, tant elle est pâle.",
+    "image": "Lyn_Lynx.png"
+  },
+  {
+    "number": 52,
+    "latinName": "Lyra",
+    "frenchName": "Lyre",
+    "numberOfStars": 73,
+    "Description": "Véga, sa plus brillante étoile, sera l'étoile polaire dans environ 12 000 ans.",
+    "image": "Lyr_Lyre.png"
+  },
+  {
+    "number": 53,
+    "latinName": "Mensa",
+    "frenchName": "Table",
+    "numberOfStars": 22,
+    "Description": "Seule constellation nommée d'après un lieu sur Terre : la montagne de la Table, en Afrique du Sud.",
+    "image": "Men_Table.png"
+  },
+  {
+    "number": 54,
+    "latinName": "Microscopium",
+    "frenchName": "Microscope",
+    "numberOfStars": 43,
+    "Description": "Créée par Lacaille ; aucune de ses étoiles ne dépasse la magnitude 4,6.",
+    "image": "Mic_Microscope.png"
+  },
+  {
+    "number": 55,
+    "latinName": "Monoceros",
+    "frenchName": "Licorne",
+    "numberOfStars": 146,
+    "Description": "Abrite la nébuleuse de la Rosette, en forme de fleur géante.",
+    "image": "Mon_Licorne.png"
+  },
+  {
+    "number": 56,
+    "latinName": "Musca",
+    "frenchName": "Mouche",
+    "numberOfStars": 60,
+    "Description": "Seul insecte parmi les 88 constellations.",
+    "image": "Mus_Mouche.png"
+  },
+  {
+    "number": 57,
+    "latinName": "Norma",
+    "frenchName": "Règle",
+    "numberOfStars": 44,
+    "Description": "Elle a « perdu » ses étoiles Alpha et Beta, rattachées au Scorpion lors du redécoupage du ciel.",
+    "image": "Nor_Regle.png"
+  },
+  {
+    "number": 58,
+    "latinName": "Octans",
+    "frenchName": "Octant",
+    "numberOfStars": 66,
+    "Description": "Contient le pôle sud céleste ; la « polaire du Sud », Sigma Octantis, est à peine visible à l'œil nu.",
+    "image": "Oct_Octant.png"
+  },
+  {
+    "number": 59,
+    "latinName": "Ophiuchus",
+    "frenchName": "Serpentaire",
+    "numberOfStars": 138,
+    "Description": "Le Soleil la traverse fin novembre-décembre (en ce moment même !) : c'est le « 13e signe » oublié du zodiaque.",
+    "image": "Oph_Ophiuchus.png"
+  },
+  {
+    "number": 60,
+    "latinName": "Orion",
+    "frenchName": "Orion",
+    "numberOfStars": 204,
+    "Description": "Abrite la nébuleuse d'Orion, une pouponnière d'étoiles visible à l'œil nu, ainsi que la supergéante rouge Bételgeuse.",
+    "image": "Ori_Orion.png"
+  },
+  {
+    "number": 61,
+    "latinName": "Pavo",
+    "frenchName": "Paon",
+    "numberOfStars": 87,
+    "Description": "Son étoile Alpha a été baptisée « Peacock » par la Royal Air Force dans les années 1930, pour la navigation.",
+    "image": "Pav_Paon.png"
+  },
+  {
+    "number": 62,
+    "latinName": "Pegasus",
+    "frenchName": "Pégase",
+    "numberOfStars": 166,
+    "Description": "51 Pegasi b y fut la première exoplanète découverte autour d'une étoile semblable au Soleil (1995, prix Nobel 2019).",
+    "image": "Peg_Pegase.png"
+  },
+  {
+    "number": 63,
+    "latinName": "Perseus",
+    "frenchName": "Persée",
+    "numberOfStars": 158,
+    "Description": "Algol, l'« étoile du démon », baisse d'éclat tous les 2,9 jours ; les Perséides d'août semblent en jaillir.",
+    "image": "Per_Persee.png"
+  },
+  {
+    "number": 64,
+    "latinName": "Phoenix",
+    "frenchName": "Phénix",
+    "numberOfStars": 70,
+    "Description": "Contient l'amas du Phénix, l'un des amas de galaxies les plus massifs connus.",
+    "image": "Phe_Phenix.png"
+  },
+  {
+    "number": 65,
+    "latinName": "Pictor",
+    "frenchName": "Peintre",
+    "numberOfStars": 49,
+    "Description": "Bêta Pictoris est entourée d'un disque de débris où se forment des planètes.",
+    "image": "Pic_Peintre.png"
+  },
+  {
+    "number": 66,
+    "latinName": "Pisces",
+    "frenchName": "Poissons",
+    "numberOfStars": 135,
+    "Description": "Le point vernal (position du Soleil à l'équinoxe de printemps) s'y trouve aujourd'hui.",
+    "image": "Psc_Poissons.png"
+  },
+  {
+    "number": 67,
+    "latinName": "Piscis Austrinus",
+    "frenchName": "Poisson austral",
+    "numberOfStars": 43,
+    "Description": "Son étoile Fomalhaut signifie « la bouche du poisson » en arabe.",
+    "image": "PsA_Poisson_austral.png"
+  },
+  {
+    "number": 68,
+    "latinName": "Puppis",
+    "frenchName": "Poupe",
+    "numberOfStars": 269,
+    "Description": "C'est un morceau de l'ancien navire Argo, découpé en trois constellations par Lacaille en 1752.",
+    "image": "Pup_Poupe.png"
+  },
+  {
+    "number": 69,
+    "latinName": "Pyxis",
+    "frenchName": "Boussole",
+    "numberOfStars": 39,
+    "Description": "Représente la boussole des marins ; introduite par Lacaille.",
+    "image": "Pyx_Boussole.png"
+  },
+  {
+    "number": 70,
+    "latinName": "Reticulum",
+    "frenchName": "Réticule",
+    "numberOfStars": 22,
+    "Description": "Rend hommage au réticule de l'oculaire de Lacaille ; Zeta Reticuli est célèbre chez les passionnés d'OVNI.",
+    "image": "Ret_Reticule.png"
+  },
+  {
+    "number": 71,
+    "latinName": "Sagitta",
+    "frenchName": "Flèche",
+    "numberOfStars": 31,
+    "Description": "Troisième plus petite constellation du ciel.",
+    "image": "Sge_Fleche.png"
+  },
+  {
+    "number": 72,
+    "latinName": "Sagittarius",
+    "frenchName": "Sagittaire",
+    "numberOfStars": 194,
+    "Description": "Dans sa direction se trouve le centre de la Voie lactée et son trou noir géant, Sagittarius A*. Ses étoiles dessinent une « théière ».",
+    "image": "Sgr_Sagittaire.png"
+  },
+  {
+    "number": 73,
+    "latinName": "Scorpius",
+    "frenchName": "Scorpion",
+    "numberOfStars": 167,
+    "Description": "Antarès signifie « rival de Mars », à cause de sa couleur rouge.",
+    "image": "Sco_Scorpion.png"
+  },
+  {
+    "number": 74,
+    "latinName": "Sculptor",
+    "frenchName": "Sculpteur",
+    "numberOfStars": 56,
+    "Description": "Contient le pôle sud galactique.",
+    "image": "Scl_Sculpteur.png"
+  },
+  {
+    "number": 75,
+    "latinName": "Scutum",
+    "frenchName": "Écu de Sobieski",
+    "numberOfStars": 30,
+    "Description": "Rend hommage au roi de Pologne Jean III Sobieski, vainqueur de la bataille de Vienne en 1683.",
+    "image": "Sct_Ecu_de_Sobieski.png"
+  },
+  {
+    "number": 76,
+    "latinName": "Serpens",
+    "frenchName": "Serpent",
+    "numberOfStars": 106,
+    "Description": "Seule constellation coupée en deux morceaux (la Tête et la Queue) ; elle abrite les « Piliers de la Création ».",
+    "image": "Ser_Serpent.png"
+  },
+  {
+    "number": 77,
+    "latinName": "Sextans",
+    "frenchName": "Sextant",
+    "numberOfStars": 38,
+    "Description": "Hévélius l'a créée en souvenir de son sextant, détruit dans l'incendie de son observatoire en 1679.",
+    "image": "Sex_Sextant.png"
+  },
+  {
+    "number": 78,
+    "latinName": "Taurus",
+    "frenchName": "Taureau",
+    "numberOfStars": 223,
+    "Description": "Abrite les Pléiades et la nébuleuse du Crabe, reste d'une supernova observée en 1054.",
+    "image": "Tau_Taureau.png"
+  },
+  {
+    "number": 79,
+    "latinName": "Telescopium",
+    "frenchName": "Télescope",
+    "numberOfStars": 57,
+    "Description": "Hommage de Lacaille au télescope ; malgré son nom, elle est très pauvre en étoiles brillantes.",
+    "image": "Tel_Telescope.png"
+  },
+  {
+    "number": 80,
+    "latinName": "Triangulum",
+    "frenchName": "Triangle",
+    "numberOfStars": 25,
+    "Description": "Contient la galaxie du Triangle (M33), à environ 2,7 millions d'années-lumière, visible à l'œil nu sous un ciel parfait.",
+    "image": "Tri_Triangle.png"
+  },
+  {
+    "number": 81,
+    "latinName": "Triangulum Australe",
+    "frenchName": "Triangle austral",
+    "numberOfStars": 32,
+    "Description": "Plus petite que son cousin du nord, mais nettement plus brillante.",
+    "image": "TrA_Triangle_austral.png"
+  },
+  {
+    "number": 82,
+    "latinName": "Tucana",
+    "frenchName": "Toucan",
+    "numberOfStars": 50,
+    "Description": "Abrite le Petit Nuage de Magellan et l'amas globulaire 47 Tucanae, l'un des plus brillants du ciel.",
+    "image": "Tuc_Toucan.png"
+  },
+  {
+    "number": 83,
+    "latinName": "Ursa Major",
+    "frenchName": "Grande Ourse",
+    "numberOfStars": 209,
+    "Description": "Mizar et Alcor, dans le manche de la « casserole », servaient autrefois de test de vue.",
+    "image": "UMa_Grande_Ourse.png"
+  },
+  {
+    "number": 84,
+    "latinName": "Ursa Minor",
+    "frenchName": "Petite Ourse",
+    "numberOfStars": 39,
+    "Description": "Contient l'Étoile polaire, presque immobile au-dessus du pôle Nord céleste.",
+    "image": "UMi_Petite_Ourse.png"
+  },
+  {
+    "number": 85,
+    "latinName": "Vela",
+    "frenchName": "Voiles",
+    "numberOfStars": 195,
+    "Description": "Abrite le pulsar des Voiles, reste d'une étoile qui a explosé il y a environ 11 000 ans.",
+    "image": "Vel_Voiles.png"
+  },
+  {
+    "number": 86,
+    "latinName": "Virgo",
+    "frenchName": "Vierge",
+    "numberOfStars": 169,
+    "Description": "Deuxième plus grande constellation ; on y a pris en 2019 la toute première image d'un trou noir, au cœur de la galaxie M87.",
+    "image": "Vir_Vierge.png"
+  },
+  {
+    "number": 87,
+    "latinName": "Volans",
+    "frenchName": "Poisson volant",
+    "numberOfStars": 31,
+    "Description": "Représente un poisson volant, observé par les navigateurs dans les mers tropicales.",
+    "image": "Vol_Poisson_volant.png"
+  },
+  {
+    "number": 88,
+    "latinName": "Vulpecula",
+    "frenchName": "Petit Renard",
+    "numberOfStars": 73,
+    "Description": "Le tout premier pulsar y a été découvert en 1967 par Jocelyn Bell.",
+    "image": "Vul_Petit_Renard.png"
+  }
+]
