@@ -6,7 +6,6 @@ const userSchema = mongoose.Schema({
   password: String,
   token: String,
   googleID: String,
-  appleID: String,
 });
 
 const Users = mongoose.model("Users", userSchema);
