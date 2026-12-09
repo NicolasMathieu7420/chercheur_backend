@@ -7,29 +7,11 @@ const Proposals = require('../models/proposals');
 
 const constellations = require('../data/Constellations.json');
 
+import { randomIndexes, shuffle } from '../modules/quizGenerator'
+
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 const QUESTION_INTITULATE = 'Quelle est cette constellation ?';
-
-// Tire `count` index différents dans [0, max[, en excluant ceux de `exclude`
-function randomIndexes(count, max, exclude = []) {
-  const picked = [];
-  while (picked.length < count) {
-    const n = Math.floor(Math.random() * max);
-    if (!picked.includes(n) && !exclude.includes(n)) picked.push(n);
-  }
-  return picked;
-}
-
-// Mélange un tableau (Fisher-Yates) pour que la bonne réponse ne soit pas toujours en premier
-function shuffle(array) {
-  const a = [...array];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /* GET results. */
 router.get('/results/:userID', async function (req, res) {
