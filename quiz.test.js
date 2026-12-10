@@ -4,14 +4,26 @@
 require("dotenv").config();
 const request = require("supertest");
 const mongoose = require("mongoose");
+const uid2 = require("uid2");
 const app = require("./app");
+const Users = require("./models/users");
 const Results = require("./models/results");
 const Questions = require("./models/questions");
 const Proposals = require("./models/proposals");
 
-// Faux utilisateur : la route vérifie seulement que l'ID est un ObjectId valide
+// Utilisateur de test : les routes le retrouvent en base grâce à son token
+const token = uid2(32);
 const userID = new mongoose.Types.ObjectId().toString();
 const OBJECT_ID = /^[a-f0-9]{24}$/;
+
+beforeAll(async () => {
+  await Users.create({
+    _id: userID,
+    username: "JestQuiz",
+    email: `jest.quiz.${userID}@test.com`,
+    token,
+  });
+});
 
 afterAll(async () => {
   // Supprime tout ce que les tests ont créé en base
@@ -21,6 +33,7 @@ afterAll(async () => {
   await Proposals.deleteMany({ question: { $in: questions.map((q) => q._id) } });
   await Questions.deleteMany({ result: { $in: resultIds } });
   await Results.deleteMany({ user: userID });
+  await Users.deleteOne({ _id: userID });
 
   // app.js ouvre une connexion MongoDB à l'import : on la ferme pour que Jest se termine
   await mongoose.connection.close();
@@ -81,9 +94,9 @@ async function expectSavedInDb(body) {
   }
 }
 
-describe("GET /quiz/planets/:userID", () => {
+describe("GET /quiz/planets/:token", () => {
   it("returns a quiz of 5 planet questions with the expected structure", async () => {
-    const res = await request(app).get(`/quiz/planets/${userID}`);
+    const res = await request(app).get(`/quiz/planets/${token}`);
 
     expect(res.statusCode).toBe(200);
     expectQuizStructure(res.body, "Planets");
@@ -96,17 +109,18 @@ describe("GET /quiz/planets/:userID", () => {
     await expectSavedInDb(res.body);
   });
 
-  it("returns result: false for an invalid userID", async () => {
-    const res = await request(app).get("/quiz/planets/not-an-id");
+  it("returns result: false for an unknown token", async () => {
+    const res = await request(app).get("/quiz/planets/unknown-token");
 
     expect(res.body.result).toBe(false);
-    expect(res.body.error).toBe("Missing or invalid userID");
+    expect(res.body.message).toBe("User unknown");
+    expect(res.body).not.toHaveProperty("quiz");
   });
 });
 
-describe("GET /quiz/constellations/:userID", () => {
+describe("GET /quiz/constellations/:token", () => {
   it("returns a quiz of 5 constellation questions with the expected structure", async () => {
-    const res = await request(app).get(`/quiz/constellations/${userID}`);
+    const res = await request(app).get(`/quiz/constellations/${token}`);
 
     expect(res.statusCode).toBe(200);
     expectQuizStructure(res.body, "Constellation");
@@ -118,10 +132,11 @@ describe("GET /quiz/constellations/:userID", () => {
     await expectSavedInDb(res.body);
   });
 
-  it("returns result: false for an invalid userID", async () => {
-    const res = await request(app).get("/quiz/constellations/not-an-id");
+  it("returns result: false for an unknown token", async () => {
+    const res = await request(app).get("/quiz/constellations/unknown-token");
 
     expect(res.body.result).toBe(false);
-    expect(res.body.error).toBe("Missing or invalid userID");
+    expect(res.body.message).toBe("User unknown");
+    expect(res.body).not.toHaveProperty("quiz");
   });
 });

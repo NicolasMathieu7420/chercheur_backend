@@ -20,7 +20,7 @@ describe('GET /missions', () => {
     // on s'attend à un résultat dans un tableau
     expect(Array.isArray(res.body.missions)).toBe(true);
     // il y a 10 éléments dans le tableau 
-    expect(res.body.planets).toHaveLength(10);
+    expect(res.body.missions).toHaveLength(10);
     // la route renvoie exactement le contenu de data/missions.json
     expect(res.body.missions).toEqual(Missions);
   });
