@@ -6,6 +6,7 @@ const Results = require("../models/results");
 const Questions = require("../models/questions");
 const Proposals = require("../models/proposals");
 
+
 const constellations = require("../data/Constellations.json");
 
 const {
@@ -18,30 +19,6 @@ const {
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 const QUESTION_INTITULATE = "Quelle est cette constellation ?";
-
-/* GET results. */
-router.get("/results/:token", async function (req, res) {
-  const { token } = req.params;
-  
-  try {
-    // Recherche utilisateur
-    const userData = await Users.findOne({ token });
-    if (userData === null) {
-      res.json({ result: false, message: "User unknown" });
-      return
-    } 
-
-    // Recherche des résultats
-    const data = await Results.findOne({ user: userID });
-    if (data === null) {
-      res.json({ result: false, message: "User unknown" });
-    } else {
-      res.json({ result: true, data });
-    }
-  } catch (error) {
-    res.status(500).json({ result: false, error: error.message });
-  }
-});
 
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
 router.get("/constellations/:token", async function (req, res) {
@@ -135,7 +112,7 @@ router.get("/planets/:token", async function (req, res) {
       res.json({ result: false, message: "User unknown" });
       return
     } 
-    
+
     // Création nouveau résultat, rattaché à l'utilisateur
     const newResult = new Results({
       date: new Date(),
