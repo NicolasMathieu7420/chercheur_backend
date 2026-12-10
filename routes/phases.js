@@ -1,7 +1,7 @@
 var express = require('express');
 var router = express.Router();
 // models/phases.json est un tableau : [ { idPhase, name, visibility, ... } ]
-const Phases = require('../models/phases.json');
+const Phases = require('../data/phases.json');
 
 
 // GET toutes les phases : renvoie { result, phases: [...] }
