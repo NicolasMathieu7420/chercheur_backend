@@ -20,6 +20,7 @@ const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 const QUESTION_INTITULATE = "Quelle est cette constellation ?";
 
+<<<<<<< HEAD
 /* GET results. */
 router.get("/results/:token", async function (req, res) {
   const { token } = req.params;
@@ -44,6 +45,8 @@ router.get("/results/:token", async function (req, res) {
   }
 });
 
+=======
+>>>>>>> origin
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
 router.get("/constellations/:token", async function (req, res) {
   const { token } = req.params;
@@ -136,7 +139,7 @@ router.get("/planets/:token", async function (req, res) {
       res.json({ result: false, message: "User unknown" });
       return
     } 
-    
+
     // Création nouveau résultat, rattaché à l'utilisateur
     const newResult = new Results({
       date: new Date(),
