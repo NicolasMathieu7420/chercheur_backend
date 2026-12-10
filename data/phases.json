@@ -1,0 +1,12 @@
+{
+  "phases": [
+    {"id": "new_moon", "nom": "Nouvelle lune", "illumination": 0, "description": "La Lune passe entre la Terre et le Soleil, sa face visible est dans l'ombre.", "visibilite": "Elle est invisible et se lève avec le Soleil.", "descriptionMaree": "Forces alignées, grandes marées de vives-eaux.", "maree": "vives-eaux"},
+    {"id": "waxing_crescent", "nom": "Premier croissant", "illumination": 25, "description": "Un fin croissant éclairé à droite apparaît le soir à l'ouest.", "visibilite": "La partie visible grandit chaque jour.", "descriptionMaree": "Le coefficient baisse après les vives-eaux.", "maree": "descendante"},
+    {"id": "first_quarter", "nom": "Premier quartier", "illumination": 50, "description": "La moitié droite est éclairée, visible l'après-midi et le soir.", "visibilite": "Soleil et Lune forment un angle droit avec la Terre.", "descriptionMaree" : "Forces opposées, faibles marées de mortes-eaux.", "maree": "mortes-eaux"},
+    {"id": "waxing_gibbous", "nom": "Gibbeuse croissante", "illumination": 75, "description": "Plus de la moitié est éclairée, elle s'arrondit vers la pleine lune.", "visibilite": "Visible une grande partie de la nuit.","descriptionMaree": "Les coefficients remontent progressivement.", "maree": "montante"},
+    {"id": "full_moon", "nom": "Pleine lune", "illumination": 100, "description": "La Terre est entre le Soleil et la Lune, entièrement éclairée.", "visibilite": "Elle se lève au coucher du Soleil et brille toute la nuit.", "descriptionMaree": "Alignement, grandes marées de vives-eaux.", "maree": "vives-eaux"},
+    {"id": "waning_gibbous", "nom": "Gibbeuse décroissante", "illumination": 75, "description": "La partie éclairée diminue, côté gauche.", "visibilite": "Elle se lève tard le soir et reste visible au matin.", "descriptionMaree": "Le coefficient redescend après les vives-eaux.", "maree": "descendante"},
+    {"id": "last_quarter", "nom": "Dernier quartier", "illumination": 50, "description": "La moitié gauche est éclairée, visible la seconde partie de nuit.", "visibilite": "Nouvel angle droit Soleil, Terre, Lune.", "descriptionMaree": "Faibles marées de mortes-eaux.", "maree": "mortes-eaux"},
+    {"id": "waning_crescent", "nom": "Dernier croissant", "illumination": 25, "description": "Un fin croissant éclairé à gauche, visible avant l'aube à l'est.", "visibilite": "Il disparaît peu à peu vers la nouvelle lune.", "descriptionMaree": "Les coefficients remontent vers les vives-eaux.", "maree": "montante"}
+  ]
+}

@@ -1,12 +1,12 @@
-const mongoose = require('mongoose');            
+const mongoose = require('mongoose');
 
-const resultsSchema = mongoose.Schema({             
+const questionsSchema = mongoose.Schema({
  category : String,
  subject : String,
  intitulate : String,
  result: { type: mongoose.Schema.Types.ObjectId, ref: 'results' },
-});                                              
+});
 
-const Results = mongoose.model('results', resultsSchema);
+const Questions = mongoose.model('questions', questionsSchema);
 
-module.exports = Results;
+module.exports = Questions;

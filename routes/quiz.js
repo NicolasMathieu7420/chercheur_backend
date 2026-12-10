@@ -1,22 +1,139 @@
-var express = require('express');
+var express = require("express");
 var router = express.Router();
-const  Proposals  = require('../models/proposals');
+const mongoose = require("mongoose");
+const Results = require("../models/results");
+const Questions = require("../models/questions");
+const Proposals = require("../models/proposals");
+
+const constellations = require("../data/Constellations.json");
+
+const { randomIndexes, shuffle, planetsQuestionsGenerator } = require('../modules/quizGenerator');
+
+const NB_QUESTIONS = 5;
+const NB_WRONG_ANSWERS = 3;
+const QUESTION_INTITULATE = "Quelle est cette constellation ?";
 
 /* GET results. */
-router.get('/results/:userID', function(req, res, next) {
-  if(!req.params.userID || req.params.userID === '') {
-    res.json({ result: false, error: 'Missing or empty fields' });
+router.get("/results/:userID", async function (req, res) {
+  const { userID } = req.params;
+  if (!mongoose.isValidObjectId(userID)) {
+    res.json({ result: false, error: "Missing or invalid userID" });
     return;
   }
-  Proposals.findOne({user:req.params.userID}).then(data => {
+  try {
+    const data = await Results.findOne({ user: userID });
     if (data === null) {
-        res.json({ result: false, message:'Utilisateur inconnu'})
-        }
-    else {
-        res.json({ result: true, data });
-        }
-    })
-  res.send('respond with a resource');
+      res.json({ result: false, message: "Utilisateur inconnu" });
+    } else {
+      res.json({ result: true, data });
+    }
+  } catch (error) {
+    res.status(500).json({ result: false, error: error.message });
+  }
+});
+
+/* GET constellations : génère un quiz de 5 questions sur les constellations */
+router.get('/constellations/:userID', async function (req, res) {
+  const { userID } = req.params;
+  if (!mongoose.isValidObjectId(userID)) {
+    res.json({ result: false, error: "Missing or invalid userID" });
+    return;
+  }
+
+  try {
+    // Création nouveau résultat, rattaché à l'utilisateur
+    const newResult = new Results({
+      date: new Date(),
+      score: 0,
+      total: NB_QUESTIONS,
+      user: userID,
+    });
+    const savedResult = await newResult.save();
+
+    // 5 constellations différentes pour les 5 questions
+    const questionIndexes = randomIndexes(NB_QUESTIONS, constellations.length);
+    const questions = [];
+
+    for (let i = 0; i < questionIndexes.length; i++) {
+      const constellation = constellations[questionIndexes[i]];
+      const goodName = constellation.frenchName;
+
+      // Question enregistrée en base, rattachée au résultat
+      const savedQuestion = await new Questions({
+        category: "Constellation",
+        subject: goodName,
+        intitulate: QUESTION_INTITULATE,
+        result: savedResult._id,
+      }).save();
+
+      // 1 bonne réponse + 3 mauvaises (différentes, jamais égales à la bonne), mélangées
+      const wrongNames = randomIndexes(
+        NB_WRONG_ANSWERS,
+        constellations.length,
+        [questionIndexes[i]],
+      ).map((wrongIndex) => constellations[wrongIndex].frenchName);
+      const answers = shuffle([
+        { label: goodName, isGoodAnswer: true },
+        ...wrongNames.map((label) => ({ label, isGoodAnswer: false })),
+      ]);
+
+      // Réponses enregistrées dans proposals, toutes liées au _id de la question
+      const savedProposals = await Proposals.insertMany(
+        answers.map((answer) => ({
+          label: answer.label,
+          explanation: `La bonne réponse était ${goodName}`,
+          isGoodAnswer: answer.isGoodAnswer,
+          userChoice: false,
+          question: savedQuestion._id,
+        })),
+      );
+
+      // Le subject (= la bonne réponse) n'est pas renvoyé au front
+      questions.push({
+        _id: savedQuestion._id,
+        number: i + 1,
+        category: savedQuestion.category,
+        intitulate: savedQuestion.intitulate,
+        image: constellation.image,
+        answers: savedProposals.map((p) => ({
+          _id: p._id,
+          label: p.label,
+          isGoodAnswer: p.isGoodAnswer,
+          explanation: p.explanation,
+        })),
+      });
+    }
+
+    res.json({ result: true, resultId: savedResult._id, quiz: { questions } });
+  } catch (error) {
+    res.status(500).json({ result: false, error: error.message });
+  }
+});
+
+/* GET planets : génère un quiz de 5 questions sur les planètes */
+router.get('/planets/:userID', async function (req, res) {
+  const { userID } = req.params;
+  if (!mongoose.isValidObjectId(userID)) {
+    res.json({ result: false, error: 'Missing or invalid userID' });
+    return;
+  }
+
+  try {
+    // Création nouveau résultat, rattaché à l'utilisateur
+    const newResult = new Results({
+      date: new Date(),
+      score: 0,
+      total: NB_QUESTIONS,
+      user: userID,
+    });
+    const savedResult = await newResult.save();
+
+    const questions = await planetsQuestionsGenerator(savedResult._id);
+
+    res.json({ result: true, resultId: savedResult._id, quiz: { questions } });
+  } catch (error) {
+    res.status(500).json({ result: false, error: error.message });
+  }
 });
 
 module.exports = router;

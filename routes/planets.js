@@ -1,13 +1,11 @@
 var express = require('express');
 var router = express.Router();
-const Planets = require('../models/planets.json');
+const Planets = require('../data/planets.json');
 
 /* GET palnets listing. */
 router.get('/', function(req, res, next) {
   res.json({ result: true, planets : Planets });
 });
-
-
 
 // GET /planets/mars : une seule planète
 router.get('/:name', (req, res) => {
