@@ -1,19 +1,19 @@
 var express = require('express');
 var router = express.Router();
-// data/phases.json est de la forme { "phases": [ { id, nom, visibilite, ... } ] }
-const Phases = require('../data/phases.json');
+// models/phases.json est un tableau : [ { idPhase, name, visibility, ... } ]
+const Phases = require('../models/phases.json');
 
 
-// GET toutes les phases : renvoie { result, phases: { phases: [...] } }
+// GET toutes les phases : renvoie { result, phases: [...] }
 router.get('/', function(req, res, next) {
   res.json({ result: true, phases : Phases });
 });
 
 
-// GET /phases/new_moon : une seule phase
+// GET /phases/nouvelle_lune : une seule phase
 router.get('/:idPhase', (req, res) => {
-  const phase = Phases.phases.find(
-    (p) => p.id === req.params.idPhase
+  const phase = Phases.find(
+    (p) => p.idPhase === req.params.idPhase
   );
 
   if (!phase) {
