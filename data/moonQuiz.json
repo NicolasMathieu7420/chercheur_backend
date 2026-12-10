@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "answer": "Nouvelle Lune",
+    "question": "Quelle phase correspond à une Lune quasiment invisible depuis la Terre ?",
+    "category": "phase"
+  },
+  {
+    "id": 2,
+    "answer": "Premier croissant",
+    "question": "Quelle phase apparaît juste après la nouvelle Lune ?",
+    "category": "phase"
+  },
+  {
+    "id": 3,
+    "answer": "Premier quartier",
+    "question": "Quelle phase montre une moitié éclairée de la Lune pendant sa période croissante ?",
+    "category": "phase"
+  },
+  {
+    "id": 4,
+    "answer": "Gibbeuse croissante",
+    "question": "Quelle phase se situe entre le premier quartier et la pleine Lune ?",
+    "category": "phase"
+  },
+  {
+    "id": 5,
+    "answer": "Pleine Lune",
+    "question": "Pendant quelle phase le disque lunaire apparaît-il entièrement éclairé ?",
+    "category": "phase"
+  },
+  {
+    "id": 6,
+    "answer": "Gibbeuse décroissante",
+    "question": "Quelle phase apparaît juste après la pleine Lune ?",
+    "category": "phase"
+  },
+  {
+    "id": 7,
+    "answer": "Dernier quartier",
+    "question": "Quelle phase montre une moitié éclairée de la Lune pendant sa période décroissante ?",
+    "category": "phase"
+  },
+  {
+    "id": 8,
+    "answer": "Dernier croissant",
+    "question": "Quelle est la dernière phase avant la nouvelle Lune ?",
+    "category": "phase"
+  },
+  {
+    "id": 9,
+    "answer": "Apollo 8",
+    "question": "Quelle mission a placé pour la première fois des humains en orbite autour de la Lune ?",
+    "category": "mission"
+  },
+  {
+    "id": 10,
+    "answer": "Apollo 10",
+    "question": "Quelle mission a servi de répétition générale en orbite lunaire avant Apollo 11 ?",
+    "category": "mission"
+  },
+  {
+    "id": 11,
+    "answer": "Apollo 11",
+    "question": "Quelle mission a permis aux premiers humains de marcher sur la Lune ?",
+    "category": "mission"
+  },
+  {
+    "id": 12,
+    "answer": "Apollo 12",
+    "question": "Quelle mission a réalisé le deuxième alunissage habité ?",
+    "category": "mission"
+  },
+  {
+    "id": 13,
+    "answer": "Apollo 13",
+    "question": "Quelle mission a dû abandonner son alunissage à cause d'une explosion à bord ?",
+    "category": "mission"
+  },
+  {
+    "id": 14,
+    "answer": "Apollo 14",
+    "question": "Quelle mission a réalisé le troisième alunissage habité ?",
+    "category": "mission"
+  },
+  {
+    "id": 15,
+    "answer": "Apollo 15",
+    "question": "Quelle mission a utilisé pour la première fois un véhicule lunaire habité ?",
+    "category": "mission"
+  },
+  {
+    "id": 16,
+    "answer": "Apollo 17",
+    "question": "Quelle fut la dernière mission du programme Apollo à faire marcher des astronautes sur la Lune ?",
+    "category": "mission"
+  },
+  {
+    "id": 17,
+    "answer": "Neil Armstrong",
+    "question": "Quel astronaute a été le premier à marcher sur la Lune ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 18,
+    "answer": "Buzz Aldrin",
+    "question": "Quel astronaute a été le deuxième à marcher sur la Lune ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 19,
+    "answer": "Michael Collins",
+    "question": "Quel astronaute est resté en orbite lunaire pendant l'alunissage d'Apollo 11 ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 20,
+    "answer": "Charles Conrad",
+    "question": "Quel astronaute était le commandant de la mission Apollo 12 ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 21,
+    "answer": "Alan Shepard",
+    "question": "Quel astronaute a frappé des balles de golf sur la Lune pendant Apollo 14 ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 22,
+    "answer": "David Scott",
+    "question": "Quel astronaute était le commandant de la mission Apollo 15 ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 23,
+    "answer": "Harrison Schmitt",
+    "question": "Quel géologue a exploré la surface lunaire pendant Apollo 17 ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 24,
+    "answer": "Eugene Cernan",
+    "question": "Quel astronaute a été le dernier à marcher sur la Lune durant le programme Apollo ?",
+    "category": "astronaut"
+  },
+  {
+    "id": 25,
+    "answer": "8",
+    "question": "Combien de phases distingue-t-on habituellement dans le cycle lunaire ?",
+    "category": "number"
+  },
+  {
+    "id": 26,
+    "answer": "12",
+    "question": "Combien d'astronautes ont marché sur la Lune pendant le programme Apollo ?",
+    "category": "number"
+  },
+  {
+    "id": 27,
+    "answer": "6",
+    "question": "Combien de missions Apollo ont réussi un alunissage habité ?",
+    "category": "number"
+  },
+  {
+    "id": 28,
+    "answer": "2",
+    "question": "Combien d'astronautes ont marché sur la Lune pendant Apollo 11 ?",
+    "category": "number"
+  },
+  {
+    "id": 29,
+    "answer": "1",
+    "question": "Combien de satellites naturels permanents possède la Terre ?",
+    "category": "number"
+  },
+  {
+    "id": 30,
+    "answer": "3",
+    "question": "Combien d'astronautes composaient l'équipage d'Apollo 11 ?",
+    "category": "number"
+  },
+  {
+    "id": 31,
+    "answer": "4",
+    "question": "Combien d'astronautes ont marché sur la Lune au cours de l'année 1969 ?",
+    "category": "number"
+  },
+  {
+    "id": 32,
+    "answer": "0",
+    "question": "Combien d'anneaux naturels possède la Lune ?",
+    "category": "number"
+  },
+  {
+    "id": 33,
+    "answer": "1959",
+    "question": "En quelle année la sonde Luna 3 a-t-elle photographié pour la première fois la face cachée de la Lune ?",
+    "category": "year"
+  },
+  {
+    "id": 34,
+    "answer": "1966",
+    "question": "En quelle année la sonde Luna 9 a-t-elle réussi le premier alunissage en douceur ?",
+    "category": "year"
+  },
+  {
+    "id": 35,
+    "answer": "1968",
+    "question": "En quelle année Apollo 8 a-t-elle placé des humains en orbite autour de la Lune ?",
+    "category": "year"
+  },
+  {
+    "id": 36,
+    "answer": "1969",
+    "question": "En quelle année Neil Armstrong a-t-il marché sur la Lune ?",
+    "category": "year"
+  },
+  {
+    "id": 37,
+    "answer": "1970",
+    "question": "En quelle année a eu lieu la mission Apollo 13 ?",
+    "category": "year"
+  },
+  {
+    "id": 38,
+    "answer": "1972",
+    "question": "En quelle année s'est déroulée la dernière mission lunaire du programme Apollo ?",
+    "category": "year"
+  },
+  {
+    "id": 39,
+    "answer": "2019",
+    "question": "En quelle année la sonde chinoise Chang'e 4 s'est-elle posée sur la face cachée de la Lune ?",
+    "category": "year"
+  },
+  {
+    "id": 40,
+    "answer": "2023",
+    "question": "En quelle année la mission indienne Chandrayaan-3 s'est-elle posée près du pôle Sud lunaire ?",
+    "category": "year"
+  }
+]
