@@ -17,9 +17,9 @@ describe('GET /phases', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.result).toBe(true);
      // on s'attend à un résultat dans un tableau
-    expect(Array.isArray(res.body.planets)).toBe(true);
+    expect(Array.isArray(res.body.phases)).toBe(true);
     // il y a 8 éléments dans le tableau 
-    expect(res.body.planets).toHaveLength(8);
+    expect(res.body.phases).toHaveLength(8);
     // la route renvoie exactement le contenu de data/phases.json
     expect(res.body.phases).toEqual(Phases);
   });

@@ -12,6 +12,7 @@ var quizRouter = require('./routes/quiz');
 var phasesRouter = require('./routes/phases');
 var keysRouter = require('./routes/keys');
 var missionsRouter = require('./routes/missions');
+var resultsRouter = require('./routes/results');
 
 var app = express();
 
@@ -28,5 +29,6 @@ app.use('/quiz', quizRouter);
 app.use('/phases', phasesRouter);
 app.use('/keys', keysRouter);
 app.use('/missions', missionsRouter);
+app.use('/results', resultsRouter);
 
 module.exports = app;

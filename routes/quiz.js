@@ -5,6 +5,7 @@ const Results = require("../models/results");
 const Questions = require("../models/questions");
 const Proposals = require("../models/proposals");
 
+
 const constellations = require("../data/Constellations.json");
 
 const { randomIndexes, shuffle, planetsQuestionsGenerator } = require('../modules/quizGenerator');
@@ -13,24 +14,7 @@ const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 const QUESTION_INTITULATE = "Quelle est cette constellation ?";
 
-/* GET results. */
-router.get("/results/:userID", async function (req, res) {
-  const { userID } = req.params;
-  if (!mongoose.isValidObjectId(userID)) {
-    res.json({ result: false, error: "Missing or invalid userID" });
-    return;
-  }
-  try {
-    const data = await Results.findOne({ user: userID });
-    if (data === null) {
-      res.json({ result: false, message: "Utilisateur inconnu" });
-    } else {
-      res.json({ result: true, data });
-    }
-  } catch (error) {
-    res.status(500).json({ result: false, error: error.message });
-  }
-});
+
 
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
 router.get('/constellations/:userID', async function (req, res) {

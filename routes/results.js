@@ -1,0 +1,126 @@
+var express = require("express");
+var router = express.Router();
+const mongoose = require("mongoose");
+const Results = require("../models/results");
+const Questions = require("../models/questions");
+const Proposals = require("../models/proposals");
+const Users = require("../models/users")
+
+
+
+// enregister le résultat de l'utilisateur
+router.put("/:resultId", async function (req, res) {
+  const { resultId } = req.params;
+  // le front enverra : { answers: ["id_proposition_1", "id_proposition_2", ...] }
+  const { answers } = req.body;
+
+  if (!mongoose.isValidObjectId(resultId) || !Array.isArray(answers)) {
+    res.json({ result: false, error: "Missing or invalid data" });
+    return;
+  }
+
+  try {
+    // ① le résultat existe-t-il ?
+    const result = await Results.findById(resultId);
+    if (result === null) {
+      res.json({ result: false, error: "Résultat introuvable" });
+      return;
+    }
+
+    // ② les ids des questions de ce quiz
+    const questions = await Questions.find({ result: result._id });
+    const questionIds = questions.map((q) => q._id);
+
+    // ③ marquer les propositions choisies
+    await Proposals.updateMany(
+      { _id: { $in: answers }, question: { $in: questionIds } },   // lesquelles
+      { userChoice: true }                                      // ce qu'on change
+    );
+
+    // ④ compter les propositions de CE quiz qui sont à la fois choisies ET bonnes
+    const score = await Proposals.countDocuments({
+      question: { $in: questionIds },
+      userChoice: true,
+      isGoodAnswer: true,
+    });
+
+    // ⑤ enregistrer le score
+    result.score = score;
+    await result.save();
+
+    res.json({ result: true, score, total: result.total });
+  } catch (error) {
+    res.status(500).json({ result: false, error: error.message });
+  }
+});
+
+/* GET afficher le resultat d'un quiz. */
+router.get("/detail/:resultId", async function (req, res) {
+  const { resultId } = req.params;
+  if (!mongoose.isValidObjectId(resultId)) {
+    res.json({ result: false, error: "Missing or invalid resultId" });
+    return;
+  }
+
+
+  try {
+    const result = await Results.findById(resultId);
+    if (result === null) {
+      res.json({ result: false, error: "Résultat introuvable" });
+      return;
+    }
+
+    // les questions de ce résultat
+
+    const questions = await Questions.find({result: resultId});
+
+    // la bonne réponse 
+
+    const questionIds = questions.map((q)=> q._id);
+    const proposals = await Proposals.find({ question: {$in: questionIds}, isGoodAnswer: true});
+
+  //pour chaque question, on range sa bonne réponse
+
+    const detail = questions.map((question) => ({
+      _id: question._id,
+      intitulate: question.intitulate,
+      answers: proposals.filter(
+        (p) => p.question.toString() === question._id.toString()
+    
+      ),
+    }));
+
+    res.json({ result: true, score: result.score, total: result.total, questions: detail });
+
+  } catch (error) {
+    res.status(500).json({ result: false, error: error.message });
+  }
+});
+
+/* GET tout les résultats pour l'hitorique .*/
+router.get("/:token", async function (req, res) {
+  const { token } = req.params;
+
+  try {
+   const user = await Users.findOne({token : token});
+
+   if (!user) {
+        res.json({ result: false, error: "Utilisateur non connecté" });
+      return;
+   }
+    // puis .sort() : 1 = croissant, -1 = décroissant
+    const results = await Results.find({ user: user._id }).sort({ date: -1 });
+
+    // un tableau vide a une longueur de...
+    if (results.length === 0) {
+      res.json({ result: false, message: "Aucun quiz pour cet utilisateur" });
+    } else {
+      res.json({ result: true, results });
+    }
+  } catch (error) {
+    res.status(500).json({ result: false, error: error.message });
+  }
+});
+  
+
+module.exports = router;
