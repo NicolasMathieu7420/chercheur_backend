@@ -7,8 +7,6 @@ router.get('/', function(req, res, next) {
   res.json({ result: true, planets : Planets });
 });
 
-
-
 // GET /planets/mars : une seule planète
 router.get('/:name', (req, res) => {
   // On cherche la planète dont le nom correspond, sans tenir compte des majuscules

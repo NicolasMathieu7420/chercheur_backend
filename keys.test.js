@@ -21,3 +21,15 @@ describe('GET /keys/nasaAPOD', () => {
     expect(res.body.key).toHaveLength(40);
   });
 });
+
+describe('GET /keys/moon', () => {
+  it('returns result: true and a 64-character key string', async () => {
+    const res = await request(app).get('/keys/moon');
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.result).toBe(true);
+    expect(typeof res.body.key).toBe('string');
+    expect(res.body.key).toHaveLength(64);
+  });
+});
+
