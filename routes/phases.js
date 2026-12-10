@@ -12,8 +12,8 @@ router.get('/', function(req, res, next) {
 
 // GET /phases/new_moon : une seule phase
 router.get('/:idPhase', (req, res) => {
-  const phase = Phases.phases.find(
-    (p) => p.id === req.params.idPhase
+  const phase = Phases.find(
+    (p) => p.idPhase === req.params.idPhase
   );
 
   if (!phase) {

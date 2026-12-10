@@ -11,6 +11,7 @@ var planetsRouter = require('./routes/planets');
 var quizRouter = require('./routes/quiz');
 var phasesRouter = require('./routes/phases');
 var keysRouter = require('./routes/keys');
+var missionsRouter = require('./routes/missions');
 
 var app = express();
 
@@ -26,5 +27,6 @@ app.use('/planets', planetsRouter);
 app.use('/quiz', quizRouter);
 app.use('/phases', phasesRouter);
 app.use('/keys', keysRouter);
+app.use('/missions', missionsRouter);
 
 module.exports = app;
