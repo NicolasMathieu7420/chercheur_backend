@@ -1,13 +1,14 @@
-const Questions = require('../models/questions');
-const Proposals = require('../models/proposals');
+const Questions = require("../models/questions");
+const Proposals = require("../models/proposals");
 
-const planetsQuiz = require('../data/planetsQuiz.json');
-const planets = require('../data/planets.json');
+const planetsQuiz = require("../data/planetsQuiz.json");
+const planets = require("../data/planets.json");
+const moonQuiz = require("../data/moonQuiz.json");
 
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 // Les valeurs doivent correspondre à celles de planetsQuiz.json ("de glace", pas "glace")
-const typePlanets = ['rocheuse', 'gazeuse', 'de glace', 'quantique'];
+const typePlanets = ["rocheuse", "gazeuse", "de glace", "quantique"];
 const planetNames = planets.map((p) => p.name);
 
 // Tire `count` index différents dans [0, max[, en excluant ceux de `exclude`
@@ -52,7 +53,9 @@ function wrongAnswersFromCategory(answer, category) {
   // La réponse est un nombre calculé (ex : "4" planètes rocheuses) : des nombres proches
   if (/^\d+$/.test(answer)) {
     const n = Number(answer);
-    const near = [n - 2, n - 1, n + 1, n + 2, n + 3].filter((x) => x >= 0).map(String);
+    const near = [n - 2, n - 1, n + 1, n + 2, n + 3]
+      .filter((x) => x >= 0)
+      .map(String);
     return pickWrong(near, answer);
   }
 
@@ -78,7 +81,7 @@ async function planetsQuestionsGenerator(resultId) {
 
     // Question enregistrée en base, rattachée au résultat
     const savedQuestion = await new Questions({
-      category: 'Planets',
+      category: "Planets",
       subject: planetQuiz.category,
       intitulate: planetQuiz.question,
       result: resultId,
@@ -88,15 +91,15 @@ async function planetsQuestionsGenerator(resultId) {
     let wrongLabels;
     switch (goodAnswer) {
       // Type de planète : trois autres réponses dans typePlanets pour faire un total de 4
-      case 'rocheuse':
-      case 'gazeuse':
-      case 'de glace':
+      case "rocheuse":
+      case "gazeuse":
+      case "de glace":
         wrongLabels = pickWrong(typePlanets, goodAnswer);
         break;
       // Réponse oui ou non : on ajoute l'inverse
-      case 'Oui':
-      case 'Non':
-        wrongLabels = [goodAnswer === 'Oui' ? 'Non' : 'Oui'];
+      case "Oui":
+      case "Non":
+        wrongLabels = [goodAnswer === "Oui" ? "Non" : "Oui"];
         break;
       // Tous les autres cas : trois autres réponses dans la même catégorie de data/planets.json
       default:
@@ -139,4 +142,74 @@ async function planetsQuestionsGenerator(resultId) {
   return questions;
 }
 
-module.exports = { randomIndexes, shuffle, planetsQuestionsGenerator };
+// Génération de 5 questions aléatoires sur la Lune
+async function moonQuestionsGenerator(resultId) {
+  const questionIndexes = randomIndexes(NB_QUESTIONS, moonQuiz.length);
+
+  const questions = [];
+
+  for (let i = 0; i < questionIndexes.length; i++) {
+    const moonQuestion = moonQuiz[questionIndexes[i]];
+    const goodAnswer = moonQuestion.answer;
+
+    // Enregistrement de la question dans MongoDB
+    const savedQuestion = await new Questions({
+      category: "Moon",
+      subject: moonQuestion.category,
+      intitulate: moonQuestion.question,
+      result: resultId,
+    }).save();
+
+    // Récupération des réponses de la même catégorie
+    const pool = moonQuiz
+      .filter((q) => q.category === moonQuestion.category)
+      .map((q) => q.answer);
+
+    // Sélection de 3 mauvaises réponses
+    const wrongLabels = pickWrong(pool, goodAnswer);
+
+    // Mélange des 4 propositions
+    const answers = shuffle([
+      { label: goodAnswer, isGoodAnswer: true },
+      ...wrongLabels.map((label) => ({
+        label: label,
+        isGoodAnswer: false,
+      })),
+    ]);
+
+    // Enregistrement des propositions dans MongoDB
+    const savedProposals = await Proposals.insertMany(
+      answers.map((answer) => ({
+        label: answer.label,
+        explanation: `La bonne réponse était ${goodAnswer}`,
+        isGoodAnswer: answer.isGoodAnswer,
+        userChoice: false,
+        question: savedQuestion._id,
+      })),
+    );
+
+    // Préparation des données pour le frontend
+    questions.push({
+      _id: savedQuestion._id,
+      number: i + 1,
+      category: savedQuestion.category,
+      intitulate: savedQuestion.intitulate,
+      image: null,
+      answers: savedProposals.map((p) => ({
+        _id: p._id,
+        label: p.label,
+        isGoodAnswer: p.isGoodAnswer,
+        explanation: p.explanation,
+      })),
+    });
+  }
+
+  return questions;
+}
+
+module.exports = {
+  randomIndexes,
+  shuffle,
+  planetsQuestionsGenerator,
+  moonQuestionsGenerator,
+};

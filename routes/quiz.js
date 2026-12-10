@@ -7,7 +7,12 @@ const Proposals = require("../models/proposals");
 
 const constellations = require("../data/Constellations.json");
 
-const { randomIndexes, shuffle, planetsQuestionsGenerator } = require('../modules/quizGenerator');
+const {
+  randomIndexes,
+  shuffle,
+  planetsQuestionsGenerator,
+  moonQuestionsGenerator,
+} = require("../modules/quizGenerator");
 
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
@@ -33,7 +38,7 @@ router.get("/results/:userID", async function (req, res) {
 });
 
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
-router.get('/constellations/:userID', async function (req, res) {
+router.get("/constellations/:userID", async function (req, res) {
   const { userID } = req.params;
   if (!mongoose.isValidObjectId(userID)) {
     res.json({ result: false, error: "Missing or invalid userID" });
@@ -111,10 +116,10 @@ router.get('/constellations/:userID', async function (req, res) {
 });
 
 /* GET planets : génère un quiz de 5 questions sur les planètes */
-router.get('/planets/:userID', async function (req, res) {
+router.get("/planets/:userID", async function (req, res) {
   const { userID } = req.params;
   if (!mongoose.isValidObjectId(userID)) {
-    res.json({ result: false, error: 'Missing or invalid userID' });
+    res.json({ result: false, error: "Missing or invalid userID" });
     return;
   }
 
@@ -133,6 +138,45 @@ router.get('/planets/:userID', async function (req, res) {
     res.json({ result: true, resultId: savedResult._id, quiz: { questions } });
   } catch (error) {
     res.status(500).json({ result: false, error: error.message });
+  }
+});
+/* GET moon : génère un quiz de 5 questions sur la Lune */
+router.get("/moon/:userID", async function (req, res) {
+  const { userID } = req.params;
+
+  if (!mongoose.isValidObjectId(userID)) {
+    res.json({
+      result: false,
+      error: "Missing or invalid userID",
+    });
+    return;
+  }
+
+  try {
+    // Création du résultat rattaché à l'utilisateur
+    const newResult = new Results({
+      date: new Date(),
+      score: 0,
+      total: NB_QUESTIONS,
+      user: userID,
+    });
+
+    const savedResult = await newResult.save();
+
+    // Génération des questions sur la Lune
+    const questions = await moonQuestionsGenerator(savedResult._id);
+
+    // Envoi des questions au frontend
+    res.json({
+      result: true,
+      resultId: savedResult._id,
+      quiz: { questions },
+    });
+  } catch (error) {
+    res.status(500).json({
+      result: false,
+      error: error.message,
+    });
   }
 });
 
