@@ -80,7 +80,7 @@ router.get("/detail/:resultId", async function (req, res) {
     // récuperer les bonnes réponses et les mauvaises réponses de l'utilisateur
     const proposals = await Proposals.find({
   question: { $in: questionIds },
-  $or: [ { isGoodAnswer: ___ }, { userChoice: ___ } ],
+  $or: [ { isGoodAnswer: true }, { userChoice: true } ],
 });
 
   //pour chaque question, on range sa bonne réponse
@@ -88,16 +88,17 @@ router.get("/detail/:resultId", async function (req, res) {
 const detail = questions.map((question) => {
   // les propositions de CETTE question
   const own = proposals.filter((p) => p.question.toString() === question._id.toString());
-    console.log(question)
+   
   return {
     _id: question._id,
+    category: question.category,
     intitulate: question.intitulate,
-    goodAnswer: own.find((p) => p.answers[isGoodAnswer] === true),
-    userAnswer: own.find((p) => p.answers[userChoice] === true),
+    goodAnswer: own.find((p) => p.isGoodAnswer === true),
+    userAnswer: own.find((p) => p.userChoice === true),
   };
 });
 
-    res.json({ result: true, score: result.score, total: result.total, questions: detail });
+    res.json({ result: true, score: result.score, total: result.total, questions: detail, category: detail[0]?.category});
 
   } catch (error) {
     res.status(500).json({ result: false, error: error.message });
