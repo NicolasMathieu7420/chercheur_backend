@@ -20,33 +20,6 @@ const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 const QUESTION_INTITULATE = "Quelle est cette constellation ?";
 
-<<<<<<< HEAD
-/* GET results. */
-router.get("/results/:token", async function (req, res) {
-  const { token } = req.params;
-  
-  try {
-    // Recherche utilisateur
-    const userData = await Users.findOne({ token });
-    if (userData === null) {
-      res.json({ result: false, message: "User unknown" });
-      return
-    } 
-
-    // Recherche des résultats
-    const data = await Results.findOne({ user: userID });
-    if (data === null) {
-      res.json({ result: false, message: "User unknown" });
-    } else {
-      res.json({ result: true, data });
-    }
-  } catch (error) {
-    res.status(500).json({ result: false, error: error.message });
-  }
-});
-
-=======
->>>>>>> origin
 /* GET constellations : génère un quiz de 5 questions sur les constellations */
 router.get("/constellations/:token", async function (req, res) {
   const { token } = req.params;
