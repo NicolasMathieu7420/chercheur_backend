@@ -110,21 +110,37 @@ router.get("/:token", async function (req, res) {
   const { token } = req.params;
 
   try {
-   const user = await Users.findOne({token : token});
-
-   if (!user) {
-        res.json({ result: false, error: "Utilisateur non connecté" });
+    // ① qui est l'utilisateur ?
+    const user = await Users.findOne({ token: token });
+    if (!user) {
+      res.json({ result: false, error: "Utilisateur non connecté" });
       return;
-   }
-    // puis .sort() : 1 = croissant, -1 = décroissant
-    const results = await Results.find({ user: user._id }).sort({ date: -1 });
+    }
 
-    // un tableau vide a une longueur de...
+    // ② tous ses résultats, le plus récent d'abord
+    const results = await Results.find({ user: user._id }).sort({ date: -1 });
     if (results.length === 0) {
       res.json({ result: false, message: "Aucun quiz pour cet utilisateur" });
-    } else {
-      res.json({ result: true, results });
+      return;
     }
+
+    // ③ les questions de TOUS ces résultats, en une seule recherche
+    const resultIds = results.map((r) => r._id);
+    const questions = await Questions.find({ result: { $in: resultIds } });
+
+    // ④ pour chaque résultat, on prend la catégorie d'une de SES questions
+    const history = results.map((r) => {
+      const question = questions.find((q) => q.result.toString() === r._id.toString());
+      return {
+        _id: r._id,
+        date: r.date,
+        score: r.score,
+        total: r.total,
+        category: question?.category,
+      };
+    });
+
+    res.json({ result: true, results: history });
   } catch (error) {
     res.status(500).json({ result: false, error: error.message });
   }
