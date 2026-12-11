@@ -77,18 +77,25 @@ router.get("/detail/:resultId", async function (req, res) {
     // la bonne réponse 
 
     const questionIds = questions.map((q)=> q._id);
-    const proposals = await Proposals.find({ question: {$in: questionIds}, isGoodAnswer: true});
+    // récuperer les bonnes réponses et les mauvaises réponses de l'utilisateur
+    const proposals = await Proposals.find({
+  question: { $in: questionIds },
+  $or: [ { isGoodAnswer: ___ }, { userChoice: ___ } ],
+});
 
   //pour chaque question, on range sa bonne réponse
 
-    const detail = questions.map((question) => ({
-      _id: question._id,
-      intitulate: question.intitulate,
-      answers: proposals.filter(
-        (p) => p.question.toString() === question._id.toString()
-    
-      ),
-    }));
+const detail = questions.map((question) => {
+  // les propositions de CETTE question
+  const own = proposals.filter((p) => p.question.toString() === question._id.toString());
+    console.log(question)
+  return {
+    _id: question._id,
+    intitulate: question.intitulate,
+    goodAnswer: own.find((p) => p.answers[isGoodAnswer] === true),
+    userAnswer: own.find((p) => p.answers[userChoice] === true),
+  };
+});
 
     res.json({ result: true, score: result.score, total: result.total, questions: detail });
 
