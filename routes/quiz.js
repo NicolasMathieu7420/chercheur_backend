@@ -139,10 +139,8 @@ router.get("/moon/:token", async function (req, res) {
     if (data === null) {
       res.json({ result: false, message: "User unknown" });
       return
-    } else {
-      res.json({ result: true, data });
-    }
-
+    } 
+    
     // Création du résultat rattaché à l'utilisateur
     const newResult = new Results({
       date: new Date(),
