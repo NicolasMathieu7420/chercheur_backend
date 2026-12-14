@@ -1,5 +1,5 @@
 require('dotenv').config();
-require('./models/connection')
+const connectDB = require('./models/connection');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
@@ -21,6 +21,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+/* Middle ware surveillance de l'état de la connexion à la BDD */
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Database connection error:', error.message);
+    res.status(503).json({ result: false, error: 'Database unavailable' });
+  }
+});
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
