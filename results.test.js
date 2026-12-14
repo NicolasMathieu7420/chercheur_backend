@@ -11,7 +11,7 @@ const Questions = require("./models/questions");
 const Proposals = require("./models/proposals");
 
 // Ces routes lisent et écrivent en base : on garde la vraie connexion MongoDB
-
+// ligne 16 à 60 préparation pour effectuer le test.
 // Deux faux utilisateurs : un qui joue des quiz, un qui n'en a jamais fait
 const TOKEN = `test-results-${Date.now()}`;
 const TOKEN_NO_QUIZ = `test-results-empty-${Date.now()}`;
