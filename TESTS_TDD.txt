@@ -1,0 +1,180 @@
+================================================================================
+  CHERCHEUR D'ÉTOILES - BACKEND
+  Tests TDD (Test-Driven Development) mis en place
+================================================================================
+
+
+1. PRINCIPE
+--------------------------------------------------------------------------------
+
+Le TDD consiste à écrire le test AVANT le code de la route, en trois étapes :
+
+  1. ROUGE    : on écrit un test qui décrit le comportement attendu de la route.
+                Il échoue, car la route n'existe pas encore (ou pas encore
+                complètement).
+  2. VERT     : on écrit le code minimal de la route pour que le test passe.
+  3. REFACTOR : on améliore le code ; les tests garantissent qu'on ne casse rien.
+
+Chaque test décrit donc le "contrat" d'une route : la requête envoyée et la
+réponse JSON attendue ({ result: true/false, ... }).
+
+
+2. OUTILS
+--------------------------------------------------------------------------------
+
+  - Jest (v30)       : lance les tests et fournit describe / it / expect.
+  - Supertest (v7)   : envoie de vraies requêtes HTTP à l'application Express
+                       (request(app).get(...), .post(...), .put(...)) sans
+                       démarrer le serveur.
+  - jest.config.js   : testEnvironment "node" (API Express, pas de navigateur).
+
+Les fichiers de test sont à la racine du backend et se nomment <route>.test.js.
+
+
+3. LANCER LES TESTS
+--------------------------------------------------------------------------------
+
+Il n'y a pas de script "test" dans package.json : on utilise npx.
+
+  npx jest                  -> tous les tests
+  npx jest planets          -> un seul fichier (planets.test.js)
+  npx jest --verbose        -> affiche le nom de chaque test
+
+Pré-requis : un fichier .env contenant CONNECTION_STRING (MongoDB) et les clés
+API (pour keys.test.js).
+
+ATTENTION : quiz.test.js, results.test.js et users.test.js lisent et écrivent
+dans la base MongoDB indiquée par CONNECTION_STRING. Ils suppriment ce qu'ils
+créent à la fin (afterAll / afterEach), mais il vaut mieux les lancer sur une
+base de développement, pas sur la base de production.
+
+
+4. DEUX TYPES DE TESTS
+--------------------------------------------------------------------------------
+
+a) Tests SANS base de données (missions, phases, planets)
+   Ces routes renvoient le contenu de fichiers JSON (dossier data/).
+   La connexion MongoDB est désactivée avec :
+       jest.mock('./models/connection', () => ({}));
+   Le test vérifie que la route renvoie exactement le contenu du fichier JSON.
+
+b) Tests AVEC base de données (keys, quiz, results, users)
+   - beforeAll  : crée les données nécessaires (utilisateur de test, quiz...).
+   - afterAll   : supprime tout ce qui a été créé, puis ferme la connexion
+                  (mongoose.connection.close()) pour que Jest puisse s'arrêter.
+   - Les données de test sont identifiables : email "jest.signup.*",
+     token "test-results-*", utilisateur "JestQuiz", etc.
+
+
+5. DÉTAIL DES FICHIERS DE TEST
+--------------------------------------------------------------------------------
+
+5.1  missions.test.js                                       (1 test, sans BDD)
+     GET /missions
+       - renvoie result: true et un tableau de 10 missions
+       - identique au contenu de data/missions.json
+
+5.2  phases.test.js                                         (2 tests, sans BDD)
+     GET /phases
+       - renvoie result: true et les 8 phases de la Lune (data/phases.json)
+     GET /phases/:idPhase
+       - /phases/pleine_lune renvoie la phase "Pleine lune"
+
+5.3  planets.test.js                                        (1 test, sans BDD)
+     GET /planets
+       - renvoie result: true et les 8 planètes (data/planets.json)
+
+5.4  keys.test.js                                           (2 tests)
+     GET /keys/nasaAPOD
+       - renvoie result: true et une clé de 40 caractères
+     GET /keys/moon
+       - renvoie result: true et une clé de 64 caractères
+
+5.5  users.test.js                                          (14 tests, BDD)
+     POST /users/signup
+       Inscription réussie :
+         - renvoie result: true et un token
+         - l'utilisateur est enregistré en base avec les bons champs
+         - le mot de passe n'est pas stocké en clair (hash bcrypt)
+         - le mot de passe n'est jamais renvoyé dans la réponse
+       Champs obligatoires (username, email, password) :
+         - refus si un champ est absent      (1 test par champ, avec it.each)
+         - refus si un champ est vide ""     (1 test par champ, avec it.each)
+         - refus si le body est vide
+         - aucun utilisateur créé en base en cas de refus
+         -> erreur attendue : "Missing or empty fields"
+       Utilisateur déjà existant :
+         - refus d'une 2e inscription avec le même email
+           -> erreur attendue : "User already exists"
+         - un seul document en base pour cet email
+
+5.6  quiz.test.js                                           (4 tests, BDD)
+     GET /quiz/planets/:token
+     GET /quiz/constellations/:token
+       Pour chaque route :
+         - renvoie un quiz de 5 questions avec la structure attendue :
+             * resultId et _id au format ObjectId MongoDB
+             * numéro, catégorie, intitulé et image pour chaque question
+             * une seule bonne réponse, pas de réponse en double
+             * la bonne réponse ("subject") n'est pas envoyée au front
+             * 5 questions différentes
+         - le résultat, les questions et les propositions sont bien
+           enregistrés en base (score 0, userChoice false)
+         - token inconnu -> result: false, "User unknown"
+       Spécifique planètes       : 4 réponses (2 pour les questions Oui/Non)
+       Spécifique constellations : intitulé "Quelle est cette constellation ?",
+                                   une image, 4 réponses
+
+5.7  results.test.js                                        (11 tests, BDD)
+     Avant les tests : 2 utilisateurs (un avec 2 quiz, un sans quiz).
+
+     PUT /results/:resultId   (enregistre les réponses et calcule le score)
+       - resultId invalide             -> "Missing or invalid data"
+       - answers n'est pas un tableau  -> "Missing or invalid data"
+       - resultId inconnu              -> "Résultat introuvable"
+       - 2 bonnes réponses + 3 mauvaises -> score 2 / 5, enregistré en base,
+         seules les propositions envoyées sont marquées userChoice: true
+       - des réponses venant d'un autre quiz sont ignorées (score 0)
+
+     GET /results/detail/:resultId   (correction d'un quiz)
+       - resultId invalide  -> "Missing or invalid resultId"
+       - resultId inconnu   -> "Résultat introuvable"
+       - renvoie le score, la catégorie et, pour chaque question, la bonne
+         réponse (goodAnswer) et la réponse choisie (userAnswer)
+
+     GET /results/:token   (historique de l'utilisateur)
+       - token inconnu        -> "Utilisateur non connecté"
+       - utilisateur sans quiz -> "Aucun quiz pour cet utilisateur"
+       - renvoie les quiz du plus récent au plus ancien, avec leur catégorie
+
+
+6. ÉTAT ACTUEL
+--------------------------------------------------------------------------------
+
+Vérifié en lançant les tests :
+  - missions, phases, planets, keys : 6 tests sur 6 passent (VERT).
+
+D'après la lecture du code, sans exécution (ces tests écrivent en base) :
+  - users, quiz : les routes correspondent à ce que les tests attendent.
+  - results : deux tests sont encore ROUGES, comme prévu en TDD : ils
+    décrivent une évolution pas encore codée dans routes/results.js.
+      * GET /results/detail/:resultId doit renvoyer "category", et pour
+        chaque question "category", "goodAnswer" et "userAnswer".
+        La route renvoie actuellement un tableau "answers" (bonnes réponses
+        seulement) et pas de catégorie.
+      * GET /results/:token doit renvoyer la "category" de chaque quiz.
+        La route renvoie actuellement les résultats sans catégorie.
+    Prochaine étape (VERT) : compléter ces deux routes.
+
+
+7. PISTES POUR LA SUITE
+--------------------------------------------------------------------------------
+
+  - Ajouter un script "test": "jest" dans package.json (lancement : yarn test).
+  - Écrire les tests manquants :
+      * POST /users/signin (connexion)
+      * GET /quiz/moon/:token (quiz sur la Lune)
+      * GET /phases/:idPhase avec un identifiant inconnu
+        ("Phase introuvable")
+  - Utiliser une base MongoDB dédiée aux tests (par exemple un fichier
+    .env.test) pour ne jamais toucher aux données réelles.
