@@ -21,10 +21,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
-
+/* Middle ware surveillance de l'état de la connexion à la BDD */
 app.use(async (req, res, next) => {
   try {
-    console.log('ici')
     await connectDB();
     next();
   } catch (error) {
