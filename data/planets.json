@@ -9,7 +9,7 @@
     "atmosphere": "presque aucune",
     "distanceSun": "58 millions de km",
     "title": "La plus petite et la plus rapide autour du Soleil.",
-    "description": "La plus petite planète et la plus proche du Soleil. Elle en fait le tour en seulement 88 jours ! Sans atmosphère pour la protéger, il y fait 430 °C le jour et -180 °C la nuit. Sa surface grise est couverte de cratères, comme notre Lune."
+    "description": "Elle en fait le tour en seulement 88 jours ! Sans atmosphère pour la protéger, il y fait 430 °C le jour et -180 °C la nuit. Sa surface grise est couverte de cratères, comme notre Lune."
   },
   {
     "id": 2,
@@ -33,7 +33,7 @@
     "atmosphere": "azote et oxygène",
     "distanceSun": "150 millions de km",
     "title": "Notre maison, la seule planète connue où la vie existe.",
-    "description": "Notre planète, la seule connue où la vie existe. Son eau liquide, son air respirable et sa distance idéale au Soleil la rendent unique. Elle tourne sur elle-même en 24 heures et autour du Soleil en 365 jours."
+    "description": "Son eau liquide, son air respirable et sa distance idéale au Soleil la rendent unique. Elle tourne sur elle-même en 24 heures et autour du Soleil en 365 jours."
   },
   {
     "id": 4,
@@ -45,7 +45,7 @@
     "atmosphere": "très fine, CO₂",
     "distanceSun": "228 millions de km",
     "title": "La planète rouge, prochaine destination des explorateurs.",
-    "description": "La planète rouge doit sa couleur à la rouille de son sol. Elle abrite le plus grand volcan du Système solaire, l'Olympus Mons. Des robots l'explorent déjà, et les humains rêvent d'y marcher un jour."
+    "description": "Elle doit sa couleur à la rouille de son sol. Elle abrite le plus grand volcan du Système solaire, l'Olympus Mons. Des robots l'explorent déjà, et les humains rêvent d'y marcher un jour."
   },
   {
     "id": 5,
