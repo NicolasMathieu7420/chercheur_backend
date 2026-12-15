@@ -46,6 +46,7 @@ router.put("/:resultId", async function (req, res) {
 
     // ⑤ enregistrer le score
     result.score = score;
+    result.finished = true;
     await result.save();
 
     res.json({ result: true, score, total: result.total });
@@ -146,5 +147,7 @@ router.get("/:token", async function (req, res) {
   }
 });
   
+
+
 
 module.exports = router;

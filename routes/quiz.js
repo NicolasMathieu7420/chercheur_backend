@@ -16,6 +16,16 @@ const {
   moonQuestionsGenerator,
 } = require("../modules/quizGenerator");
 
+
+// fonction pour effacer l'historique au bout de 10 scores
+async function cleanHistory(userId) {
+  const nombre = await Results.countDocuments ({ user: userId , finished: true});
+// s'il y en a 10 on les efface tous
+if (nombre >= 10) {
+  await Results.deleteMany({ user: userId}) 
+}
+}
+
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 const QUESTION_INTITULATE = "Quelle est cette constellation ?";
@@ -31,6 +41,9 @@ router.get("/constellations/:token", async function (req, res) {
       res.json({ result: false, message: "User unknown" });
       return
     } 
+
+    // nettoyage de l'historique si plus de 10 résultats 
+    await cleanHistory(data._id);
 
     // Création nouveau résultat, rattaché à l'utilisateur
     const newResult = new Results({
@@ -113,6 +126,9 @@ router.get("/planets/:token", async function (req, res) {
       return
     } 
 
+// nettoyage de l'historique si plus de 10 résultats 
+    await cleanHistory(data._id);
+    
     // Création nouveau résultat, rattaché à l'utilisateur
     const newResult = new Results({
       date: new Date(),
@@ -140,6 +156,9 @@ router.get("/moon/:token", async function (req, res) {
       res.json({ result: false, message: "User unknown" });
       return
     } 
+    
+    // nettoyage de l'historique si plus de 10 résultats 
+    await cleanHistory(data._id);
     
     // Création du résultat rattaché à l'utilisateur
     const newResult = new Results({

@@ -1,9 +1,14 @@
 const Questions = require("../models/questions");
 const Proposals = require("../models/proposals");
 
+
 const planetsQuiz = require("../data/planetsQuiz.json");
 const planets = require("../data/planets.json");
 const moonQuiz = require("../data/moonQuiz.json");
+
+
+//fonction pour supprimer l'historique si l'on arrive 
+
 
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
