@@ -6,7 +6,6 @@ const Results = require("../models/results");
 const Questions = require("../models/questions");
 const Proposals = require("../models/proposals");
 
-
 const constellations = require("../data/Constellations.json");
 
 const {
