@@ -9,7 +9,8 @@ const Users = require("./models/users");
 const Results = require("./models/results");
 const Questions = require("./models/questions");
 const Proposals = require("./models/proposals");
-
+const connectDB = require("./models/connection");
+jest.setTimeout(30000);
 // Ces routes lisent et écrivent en base : on garde la vraie connexion MongoDB
 // ligne 16 à 60 préparation pour effectuer le test.
 // Deux faux utilisateurs : un qui joue des quiz, un qui n'en a jamais fait
@@ -38,6 +39,7 @@ function wrongAnswerId(question) {
 }
 
 beforeAll(async () => {
+  await connectDB();
   user = await new Users({ username: "test-results", token: TOKEN }).save();
   userNoQuiz = await new Users({ username: "test-results-empty", token: TOKEN_NO_QUIZ }).save();
 

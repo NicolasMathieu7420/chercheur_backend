@@ -7,7 +7,7 @@ const app = require('./app');
 const Phases = require('./data/phases.json');
 
 // pour ne pas que le test passe par la connexion mongoose
-jest.mock('./models/connection', () => ({}));
+jest.mock('./models/connection', () => jest.fn().mockResolvedValue());
 
 
 describe('GET /phases', () => {

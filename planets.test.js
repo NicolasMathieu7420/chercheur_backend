@@ -7,7 +7,7 @@ const app = require('./app');
 const Planets = require('./data/planets.json');
 
 // pour ne pas que le test passe par la connexion mongoose
-jest.mock('./models/connection', () => ({}));
+jest.mock('./models/connection', () => jest.fn().mockResolvedValue());
 
 describe('GET /planets', () => {
   it('returns result: true and the 8 planets', async () => {

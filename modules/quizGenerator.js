@@ -7,9 +7,6 @@ const planets = require("../data/planets.json");
 const moonQuiz = require("../data/moonQuiz.json");
 
 
-//fonction pour supprimer l'historique si l'on arrive 
-
-
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 // Les valeurs doivent correspondre à celles de planetsQuiz.json ("de glace", pas "glace")
