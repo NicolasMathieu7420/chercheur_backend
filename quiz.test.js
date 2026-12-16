@@ -10,6 +10,8 @@ const Users = require("./models/users");
 const Results = require("./models/results");
 const Questions = require("./models/questions");
 const Proposals = require("./models/proposals");
+const connectDB = require("./models/connection");
+jest.setTimeout(30000);
 
 // Utilisateur de test : les routes le retrouvent en base grâce à son token
 const token = uid2(32);
@@ -17,6 +19,7 @@ const userID = new mongoose.Types.ObjectId().toString();
 const OBJECT_ID = /^[a-f0-9]{24}$/;
 
 beforeAll(async () => {
+  await connectDB();
   await Users.create({
     _id: userID,
     username: "JestQuiz",

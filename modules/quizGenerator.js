@@ -6,6 +6,10 @@ const planetsQuiz = require("../data/planetsQuiz.json");
 const planets = require("../data/planets.json");
 const moonQuiz = require("../data/moonQuiz.json");
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/marion
 const NB_QUESTIONS = 5;
 const NB_WRONG_ANSWERS = 3;
 // Les valeurs doivent correspondre à celles de planetsQuiz.json ("de glace", pas "glace")
