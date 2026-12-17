@@ -3,13 +3,10 @@
  */
 require('dotenv').config();
 const request = require('supertest');
-const mongoose = require('mongoose');
 const app = require('./app');
 
-afterAll(async () => {
-  // app.js opens a MongoDB connection on import: close it so Jest can exit
-  await mongoose.connection.close();
-});
+// pour ne pas que le test passe par la connexion mongoose
+jest.mock('./models/connection', () => jest.fn().mockResolvedValue());
 
 describe('GET /keys/nasaAPOD', () => {
   it('returns result: true and a 40-character key string', async () => {
